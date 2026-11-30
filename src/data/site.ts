@@ -201,7 +201,7 @@ export const guides: Guide[] = [
 export const faqs: { q: string; a: string }[] = [
   {
     q: "Where is the next HYROX race?",
-    a: "City guides on hyroxraces.com list a date and a venue only when those details are printed on hyrox.com. If the next weekend is not on the city page, check the official calendar at hyrox.com/find-my-race/. This site does not sell tickets.",
+    a: "The race cards on hyroxraces.com use the date printed on the hyrox.com event page. If a card says last race, the race list checked on 30 November 2026 did not show a later weekend for that city. This site does not sell tickets.",
   },
   {
     q: "What is a HYROX race?",

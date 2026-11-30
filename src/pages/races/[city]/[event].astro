@@ -1,0 +1,229 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import CityCards from "../../../components/CityCards.astro";
+import { events, type RaceEvent } from "../../../data/events";
+import { cityBySlug, headlineEvents } from "../../../data/races";
+import { photoById } from "../../../data/photos";
+
+export function getStaticPaths() {
+  return events.map((event) => ({
+    params: { city: event.citySlug, event: event.slug },
+    props: { event },
+  }));
+}
+
+interface Props {
+  event: RaceEvent;
+}
+
+const { event } = Astro.props;
+const city = cityBySlug(event.citySlug);
+const photo = photoById(city.image);
+const siblings = events.filter((item) => item.citySlug === city.slug && item.slug !== event.slug);
+const others = headlineEvents(city.countrySlug).filter((item) => item.citySlug !== city.slug);
+const title = `${event.heading}: ${event.label}`;
+const description = event.passed
+  ? `${event.officialName} ran ${event.label}${event.venue ? ` at ${event.venue}` : ""}. No later date is printed on the hyrox.com race list checked 30 November 2026.`
+  : `${event.officialName} is ${event.label}${event.venue ? ` at ${event.venue}` : ""}. Tickets stay on the hyrox.com event page.`;
+
+const ticketLabel = event.ticketsLive && !event.passed ? "Tickets on hyrox.com" : "Event page on hyrox.com";
+
+const faqs = [
+  {
+    q: `When is ${event.heading}?`,
+    a: event.passed
+      ? `The last dated race is ${event.label}. That weekend has passed. The hyrox.com race list checked on 30 November 2026 does not show a later ${city.name} date.`
+      : `${event.officialName} is listed for ${event.label}.`,
+  },
+  {
+    q: `Where is ${event.heading}?`,
+    a: event.venue
+      ? `${event.venue}${event.address ? `, ${event.address}` : ""}.`
+      : "The event page has not printed a venue. This guide does not add one.",
+  },
+  {
+    q: "Which divisions are listed?",
+    a: event.divisions,
+  },
+  {
+    q: "Where are tickets sold?",
+    a: event.passed
+      ? "This race has passed. This site does not sell tickets. The event page linked here is the hyrox.com record of that weekend."
+      : event.ticketsLive
+        ? "Tickets are on the hyrox.com page for this event. This site does not sell them."
+        : "The hyrox.com event page says ticket sales start soon. This site does not sell tickets.",
+  },
+  {
+    q: "Can someone watch?",
+    a: event.spectator,
+  },
+];
+
+const eventSchema: Record<string, unknown> = {
+  "@type": "Event",
+  name: event.officialName,
+  startDate: event.start,
+  endDate: event.end,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  url: event.href,
+  description: event.schemaNote ?? `${event.officialName}, ${event.label}.`,
+  organizer: { "@type": "Organization", name: "HYROX", url: "https://hyrox.com/" },
+};
+
+if (!event.passed) {
+  eventSchema.eventStatus = "https://schema.org/EventScheduled";
+}
+
+if (event.venue) {
+  eventSchema.location = {
+    "@type": "Place",
+    name: event.venue,
+    ...(event.address ? { address: event.address } : {}),
+  };
+}
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: title,
+      url: `https://hyroxraces.com/races/${event.citySlug}/${event.slug}/`,
+      description,
+    },
+    eventSchema,
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<Base title={`${title} | hyroxraces.com`} description={description} image={`/images/${photo.file}.webp`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+  <PageHero
+    image={photo.file}
+    alt={photo.alt}
+    width={photo.width}
+    height={photo.height}
+    eyebrow={event.passed ? `${city.country} · last race` : `${city.country} · ${event.kind === "youngstars" ? "Youngstars" : "race"}`}
+    title={event.heading}
+    lead={`${event.officialName}. ${event.label}.`}
+  >
+    <div class="actions">
+      <a class="btn btn-primary" href={event.href} rel="noopener noreferrer">{ticketLabel}</a>
+      <a class="btn" href={`/races/${city.slug}/`}>{city.name} races</a>
+    </div>
+  </PageHero>
+  <section class="band-light">
+    <div class="container">
+      <div class="fact-grid">
+        <article class="fact">
+          <p class="eyebrow">{event.passed ? "Last race" : "Dates"}</p>
+          <h2>{event.label}</h2>
+          <p>{event.schedule}</p>
+        </article>
+        <article class="fact">
+          <p class="eyebrow">Venue</p>
+          <h2>{event.venue ?? "Venue not printed"}</h2>
+          <p>{event.address ?? "The event page has not printed an address."}</p>
+        </article>
+        <article class="fact">
+          <p class="eyebrow">Tickets</p>
+          <h2>{event.passed ? "Race already run" : event.ticketsLive ? "On hyrox.com" : "Sales not open"}</h2>
+          <p>
+            <a href={event.href} rel="noopener noreferrer">{ticketLabel}</a>. This site does not sell tickets.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="band-night">
+    <div class="container">
+      <div class="section-intro">
+        <h2>What to expect</h2>
+        <p>{event.expect}</p>
+      </div>
+      <div class="fact-grid">
+        <article class="fact">
+          <p class="eyebrow">Divisions</p>
+          <h2>{event.kind === "youngstars" ? "Age groups" : "Who can race"}</h2>
+          <p>{event.divisions}</p>
+          {event.kind === "race" && <p><a href="/divisions/">Season 26/27 divisions and loads</a></p>}
+        </article>
+        <article class="fact">
+          <p class="eyebrow">Getting there</p>
+          <h2>{city.name}</h2>
+          <p>{event.gettingThere}</p>
+        </article>
+        <article class="fact">
+          <p class="eyebrow">Spectators</p>
+          <h2>Watching the race</h2>
+          <p>{event.spectator}</p>
+        </article>
+        <article class="fact">
+          <p class="eyebrow">Where to stay</p>
+          <h2>Your own booking</h2>
+          <p>{event.stayNote}</p>
+          {
+            event.stay && (
+              <p>
+                <a href={event.stay} rel="noopener noreferrer">Stay link from the hyrox.com event page</a>
+              </p>
+            )
+          }
+        </article>
+      </div>
+      <p class="section-note">
+        Race morning rules that apply across cities are on <a href="/race-day/">race day</a>. The station order is on <a href="/the-race/">how a race works</a>. Finish times are published at <a href="https://results.hyrox.com/" rel="noopener noreferrer">results.hyrox.com</a>.
+      </p>
+    </div>
+  </section>
+  <section class="band-light">
+    <div class="container">
+      <div class="section-intro">
+        <h2>Questions about this race</h2>
+      </div>
+      <div class="fact-grid">
+        {
+          faqs.map((item) => (
+            <article class="fact">
+              <h2>{item.q}</h2>
+              <p>{item.a}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  {
+    (siblings.length > 0 || others.length > 0) && (
+      <section class="band-night">
+        <div class="container">
+          {siblings.length > 0 && (
+            <>
+              <div class="section-intro">
+                <h2>Other {city.name} races</h2>
+              </div>
+              <CityCards events={siblings} />
+            </>
+          )}
+          {others.length > 0 && (
+            <>
+              <div class="section-intro">
+                <h2>More {city.country} races</h2>
+              </div>
+              <CityCards events={others} />
+            </>
+          )}
+        </div>
+      </section>
+    )
+  }
+</Base>

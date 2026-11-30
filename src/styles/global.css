@@ -694,6 +694,10 @@ p + p {
   color: var(--color-accent);
 }
 
+.band-night .fact .eyebrow {
+  color: var(--color-accent-deep);
+}
+
 .page-hero {
   position: relative;
   display: grid;

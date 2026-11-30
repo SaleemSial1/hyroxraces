@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Picture from "../components/Picture.astro";
 import CityCards from "../components/CityCards.astro";
 import { site, external, stations, faqs } from "../data/site";
-import { calendarUrl, citiesIn } from "../data/races";
+import { calendarUrl, headlineEvents, youngstarEvents } from "../data/races";
 import { gymCities } from "../data/gyms";
 import { photoById } from "../data/photos";
 
@@ -12,8 +12,10 @@ const description =
   "Independent guide to HYROX races. City guides for the US and UK, how the race works, Season 26/27 divisions, results, and race day.";
 
 const hero = photoById("hero");
-const usa = citiesIn("usa");
-const uk = citiesIn("uk");
+const usa = headlineEvents("usa");
+const uk = headlineEvents("uk");
+const usaYoung = youngstarEvents("usa");
+const ukYoung = youngstarEvents("uk");
 
 const topics = [
   {
@@ -125,18 +127,28 @@ const schema = {
       <div class="section-intro">
         <h2>United States races</h2>
         <p>
-          {site.disclaimer} A date or a venue appears here only after it has been checked on hyrox.com. If the card says to check the calendar, the next weekend was not printed on the page we read.
+          {site.disclaimer} Every date on a card was read from a hyrox.com event page on 30 November 2026. A card that says last race has no later weekend on that list.
         </p>
       </div>
-      <CityCards cities={usa} />
+      <CityCards events={usa} />
+      <div class="section-intro">
+        <h2>Youngstars in these cities</h2>
+        <p>A separate race for athletes aged 8 to 15, on the same hyrox.com list.</p>
+      </div>
+      <CityCards events={usaYoung} />
       <div class="section-intro">
         <h2>United Kingdom races</h2>
-        <p>London and Cardiff, with the same rule: no date on this site unless hyrox.com has already printed it.</p>
+        <p>London has two Season 26/27 halls. Cardiff closes the season at Principality Stadium.</p>
       </div>
-      <CityCards cities={uk} />
+      <CityCards events={uk} />
+      <div class="section-intro">
+        <h2>Youngstars in the UK cities</h2>
+      </div>
+      <CityCards events={ukYoung} />
       <p class="section-note">
-        The full list, including cities this site does not guide yet, is on <a href={calendarUrl} rel="noopener noreferrer">the official calendar</a>.
-        The <a href="/races/">race calendar</a> on this site collects the city guides.
+        The next New York page says the date is still to come, so the card shows the last dated race.
+        Tampa has no live event page to quote, so it is not on a card. The <a href="/races/tampa/">Tampa guide</a> says why.
+        Cities this site does not guide yet are on <a href={calendarUrl} rel="noopener noreferrer">the hyrox.com race list</a>.
       </p>
     </div>
   </section>

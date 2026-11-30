@@ -1,28 +1,31 @@
 ---
 import Picture from "./Picture.astro";
-import { cardWhen, type CityRace } from "../data/races";
+import { cardWhen, cityBySlug, type CityRace } from "../data/races";
+import type { RaceEvent } from "../data/events";
 import { photoById } from "../data/photos";
 
 interface Props {
-  cities: CityRace[];
+  events: RaceEvent[];
 }
 
-const { cities } = Astro.props;
+const { events } = Astro.props;
+
+const cards = events.map((event) => {
+  const city: CityRace = cityBySlug(event.citySlug);
+  return { event, city, photo: photoById(city.image) };
+});
 ---
 
 <div class="city-grid">
   {
-    cities.map((city) => {
-      const photo = photoById(city.image);
-      return (
-        <a class="city-card" href={`/races/${city.slug}/`}>
-          <Picture base={photo.file} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 70rem) 22vw, (min-width: 40rem) 46vw, 100vw" />
-          <span class="card-meta">
-            <span class="name">{city.name}</span>
-            <span class="work meas">{cardWhen(city)}</span>
-          </span>
-        </a>
-      );
-    })
+    cards.map(({ event, photo }) => (
+      <a class="city-card" href={`/races/${event.citySlug}/${event.slug}/`}>
+        <Picture base={photo.file} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 70rem) 22vw, (min-width: 40rem) 46vw, 100vw" />
+        <span class="card-meta">
+          <span class="name">{event.cardName}</span>
+          <span class="work meas">{cardWhen(event)}</span>
+        </span>
+      </a>
+    ))
   }
 </div>
