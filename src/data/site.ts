@@ -55,7 +55,7 @@ export const stations: Station[] = [
     name: "Sled push",
     work: "4 x 12.5 m",
     slug: "sled-push",
-    note: "Four lengths of 12.5 m, 50 m in total. The printed kilogram figure includes the sled.",
+    note: "50 m in total. The printed kilogram figure includes the sled.",
     loads: [
       { who: open, kg: "102 kg", lb: "224.87 lb" },
       { who: mid, kg: "152 kg", lb: "335.10 lb" },
@@ -67,7 +67,7 @@ export const stations: Station[] = [
     name: "Sled pull",
     work: "4 x 12.5 m",
     slug: "sled-pull",
-    note: "Four lengths of 12.5 m, 50 m in total. The printed kilogram figure includes the sled.",
+    note: "50 m in total. The printed kilogram figure includes the sled.",
     loads: [
       { who: open, kg: "78 kg", lb: "171.96 lb" },
       { who: mid, kg: "103 kg", lb: "227.08 lb" },
@@ -79,7 +79,7 @@ export const stations: Station[] = [
     name: "Burpee broad jumps",
     work: "80 m",
     slug: "burpee-broad-jumps",
-    note: "80 meters in every singles division. There is no extra load.",
+    note: "Same distance in every singles division. There is no extra load.",
     loads: null,
   },
   {
@@ -95,7 +95,7 @@ export const stations: Station[] = [
     name: "Farmers carry",
     work: "200 m",
     slug: "farmers-carry",
-    note: "Kettlebell farmers carry. The pair is one kettlebell in each hand.",
+    note: "One kettlebell in each hand.",
     loads: [
       { who: open, kg: "2 x 16 kg", lb: "2 x 35.27 lb" },
       { who: mid, kg: "2 x 24 kg", lb: "2 x 52.91 lb" },
@@ -107,7 +107,7 @@ export const stations: Station[] = [
     name: "Sandbag lunges",
     work: "100 m",
     slug: "sandbag-lunges",
-    note: "The rulebook also names the bag colours: 10 kg white, 20 kg grey, 30 kg black.",
+    note: "Bag colours in the rulebook: 10 kg white, 20 kg grey, 30 kg black.",
     loads: [
       { who: open, kg: "10 kg", lb: "22.05 lb" },
       { who: mid, kg: "20 kg", lb: "44.09 lb" },
@@ -119,7 +119,7 @@ export const stations: Station[] = [
     name: "Wall balls",
     work: "100 reps",
     slug: "wall-balls",
-    note: "100 repetitions. Target height is separate from the ball weight: 2.70 m for women and women pro, 3.00 m for men and men pro.",
+    note: "Target height is separate from the ball weight: 2.70 m for women and women pro, 3.00 m for men and men pro.",
     loads: [
       { who: open, kg: "4 kg", lb: "8.82 lb" },
       { who: mid, kg: "6 kg", lb: "13.23 lb" },
