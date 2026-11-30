@@ -4,7 +4,7 @@ hyroxraces.com is an independent race guide with the pace of a sports editorial,
 
 ## Direction
 
-Hallmark Sport stays the system: cool night ink, concrete paper, Saira Condensed, Albert Sans, and one volt fill. The ui-ux-pro-max search had pointed at liquid glass, a luxury serif, and gold. That combination is the cream-and-serif cluster Hallmark and Impeccable treat as a default, so it was not used. The premium feel comes from a full-bleed photograph, a solid ink panel, a course plate over the picture, and a dark/light rhythm. Depth is a hard overlap, not a blur.
+Hallmark Sport stays the system: cool night ink, concrete paper, Saira Condensed, Albert Sans, and one volt fill. The ui-ux-pro-max search had pointed at liquid glass, a luxury serif, and gold. That combination is the cream-and-serif cluster Hallmark and Impeccable treat as a default, so it was not used. The premium feel comes from a full-bleed photograph, a left-weighted gradient so the type stays readable, a course plate over the picture, and a dark/light rhythm. Depth is a hard overlap, not a blur.
 
 ## Imagery
 

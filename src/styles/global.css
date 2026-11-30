@@ -1,5 +1,5 @@
 /* Hallmark · shape: race film · genre: editorial · theme: Sport (deal 1/3, seed independent-global-hyrox-race-1294·7df34dbb·2026-11-30·r1) · job: attend · draw: independent-global-hyrox-race-1294·7df34dbb·2026-11-30·r1
- * hero: full-bleed photograph, solid ink panel, course plate · nav: sticky wordmark, inline links, one action · footer: disclaimer, two link columns · imagery: licensed training photographs, no event marks · signature: station rail on the photograph, wall balls on volt
+ * hero: full-bleed photograph, left-weighted gradient, course plate · nav: sticky wordmark, inline links, one action · footer: disclaimer, two link columns · imagery: licensed training photographs, no event marks · signature: station rail on the photograph, wall balls on volt
  * axes: night/display-condensed/chromatic-volt · posture: bold · contrast: pass · fold: pass · v2.0.0 · copy: verbatim */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, station cards stack to one column under 40rem */
 @import url("./tokens.css");
@@ -536,6 +536,11 @@ p + p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 35%;
+}
+
+.station-card.is-farmers img {
+  object-position: center 78%;
 }
 
 .station-card .card-meta {
@@ -949,9 +954,30 @@ p + p {
     padding-bottom: var(--space-lg);
   }
 
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        var(--color-night) 0%,
+        color-mix(in oklch, var(--color-night) 88%, transparent) 22%,
+        color-mix(in oklch, var(--color-night) 42%, transparent) 48%,
+        transparent 70%
+      ),
+      linear-gradient(to top, var(--color-night) 0%, transparent 46%);
+    pointer-events: none;
+  }
+
   .hero-copy {
     max-width: 38rem;
-    padding: var(--space-xl);
+    padding: 0 var(--space-md) var(--space-sm);
+    background: transparent;
+  }
+
+  .hero-copy::before {
+    content: none;
   }
 
   .course {
@@ -963,11 +989,17 @@ p + p {
   .course ol {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: var(--space-xs);
+    gap: 0;
+  }
+
+  .course li {
+    min-width: 0;
+    padding-inline: var(--space-xs);
   }
 
   .course li + li {
     margin-top: 0;
+    border-left: 1px solid var(--color-line-on-night);
   }
 
   .course .station-row {

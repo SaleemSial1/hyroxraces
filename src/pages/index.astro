@@ -173,7 +173,7 @@ const jumps = [
           stations.map((station) => {
             const photo = photoById(station.slug);
             return (
-              <a class:list={["station-card", station.no === "08" && "is-focal"]} href={`#${station.slug}`}>
+              <a class:list={["station-card", station.slug === "farmers-carry" && "is-farmers", station.no === "08" && "is-focal"]} href={`#${station.slug}`}>
                 <Picture base={photo.file} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 70rem) 22vw, (min-width: 40rem) 46vw, 100vw" />
                 <span class="card-meta">
                   <span class="no">{station.no}</span>
