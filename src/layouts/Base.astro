@@ -1,0 +1,104 @@
+---
+import "@fontsource/saira-condensed/latin-800.css";
+import "@fontsource/albert-sans/latin-400.css";
+import "@fontsource/albert-sans/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "../styles/global.css";
+import { site, external, guides } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  robots?: string;
+}
+
+const { title, description, robots = "index, follow" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const nav = guides.filter((guide) => guide.nav);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#12182a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="wordmark" href="/">hyroxraces</a>
+        <nav class="desk-nav" aria-label="Primary">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={`/${item.slug}/`} aria-current={path === `/${item.slug}/` ? "page" : undefined}>
+                    {item.nav}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <a class="btn btn-primary" href={external.findRace} rel="noopener noreferrer">Find a race</a>
+        <details class="mob-nav">
+          <summary>Menu</summary>
+          <nav aria-label="Sections">
+            <ul>
+              {
+                nav.map((item) => (
+                  <li>
+                    <a href={`/${item.slug}/`}>{item.nav}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>{site.disclaimer}</p>
+        <p>
+          HYROX is a trademark of its owner. Tickets and registration are on
+          <a href={external.home}>hyrox.com</a>. Results are on
+          <a href={external.results}>results.hyrox.com</a>.
+        </p>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/gyms/">Gyms</a></li>
+            <li><a href="/gear/">Gear</a></li>
+            <li><a href="/race-day/">Race day</a></li>
+          </ul>
+        </nav>
+        <p class="checked">Published by {site.owner}.</p>
+      </div>
+    </footer>
+  </body>
+</html>
