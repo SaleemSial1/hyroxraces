@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { photoById } from "../../data/photos";
+
+const title = "HYROX results";
+const description =
+  "Where HYROX results are published, how ranking works, and what a lap penalty can cost. This site does not host a results database.";
+const hero = photoById("rowing");
+---
+
+<Base title={`${title} | hyroxraces.com`} description={description} image={`/images/${hero.file}.webp`}>
+  <PageHero
+    image={hero.file}
+    alt={hero.alt}
+    width={hero.width}
+    height={hero.height}
+    eyebrow="Results"
+    title="Reading a HYROX result"
+    lead="Finish times live on results.hyrox.com. This page explains how to read them. It does not copy them."
+  >
+    <p class="hero-note">
+      <a href="https://results.hyrox.com/" rel="noopener noreferrer">Open results.hyrox.com</a>
+    </p>
+  </PageHero>
+  <section class="band-light">
+    <div class="container prose">
+      <p>
+        Ranking is by fastest time in the division, then again inside each age group. If you race the same division twice at one event, only the faster time counts, and you cannot podium more than once in that division at that race.
+      </p>
+      <p>
+        Results go up after the event. On 30 November 2026, results.hyrox.com redirected to the season 9 path. Penalties can still be added or changed for up to 48 hours.
+      </p>
+      <p>
+        Missing run laps draw a time penalty of 3 to 7 minutes per lap. The amount depends on the venue. Five minutes is only an example, so this page does not treat 5 minutes as the universal number.
+      </p>
+      <p>
+        A missed station, an unfinished station, or a missed 1 km run is a disqualification. One station out of order can be fixed before wall balls, with a 3 minute penalty. More than one station out of order is a disqualification. The Roxzone wrong-arch penalty is 2 minutes.
+      </p>
+      <p>
+        City guides on this site do not print finish times. Start with the <a href="/races/">race calendar</a> if you are looking for a weekend, and with <a href="/divisions/">divisions</a> if you are checking a weight.
+      </p>
+    </div>
+  </section>
+</Base>

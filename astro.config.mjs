@@ -1,16 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const comingSoon = [
-  '/races/',
-  '/gyms/',
-  '/divisions/',
-  '/stations/',
-  '/results/',
-  '/training/',
-  '/gear/',
-  '/race-day/',
-];
+const comingSoon = ['/training/', '/gear/'];
 
 export default defineConfig({
   site: 'https://hyroxraces.com',

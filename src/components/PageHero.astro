@@ -1,0 +1,26 @@
+---
+import Picture from "./Picture.astro";
+
+interface Props {
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  widths?: number[];
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+
+const { image, alt, width, height, widths, eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <Picture class="page-hero-media" base={image} alt={alt} width={width} height={height} widths={widths} eager sizes="100vw" />
+  <div class="page-hero-copy">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

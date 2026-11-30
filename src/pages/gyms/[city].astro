@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { gymBySlug, gymCities, type GymCity } from "../../data/gyms";
+import { photoById } from "../../data/photos";
+import { calendarUrl } from "../../data/races";
+
+export function getStaticPaths() {
+  return gymCities.map((city) => ({ params: { city: city.slug }, props: { city } }));
+}
+
+interface Props {
+  city: GymCity;
+}
+
+const { city } = Astro.props;
+const hero = photoById("farmers-carry");
+const title = `HYROX gyms in ${city.name}`;
+const description = `How to look for a HYROX gym in ${city.name}. No club list and no invented count. The race weekend is a separate page.`;
+---
+
+<Base title={`${title} | hyroxraces.com`} description={description} image={`/images/${hero.file}.webp`}>
+  <PageHero
+    image={hero.file}
+    alt={hero.alt}
+    width={hero.width}
+    height={hero.height}
+    eyebrow="Gym finder"
+    title={title}
+    lead={`A training room in ${city.name} is not the same thing as a race in ${city.name}.`}
+  />
+  <section class="band-light">
+    <div class="container prose">
+      <p>
+        This page does not list clubs in {city.name}, and it does not print a number of gyms. A useful room can hold the race movements: running, a pull on a ski or a rower, a sled push and pull, broad-jump space, a farmers carry, lunges, and wall balls.
+      </p>
+      <p>
+        {
+          city.raceSlug ? (
+            <>
+              The race guide for this city is separate: <a href={`/races/${city.raceSlug}/`}>HYROX {city.name}</a>.
+            </>
+          ) : (
+            <>This city does not have a race guide on this site yet.</>
+          )
+        }{" "}
+        Weekends and tickets are on <a href={calendarUrl} rel="noopener noreferrer">the race calendar at hyrox.com</a>.
+      </p>
+      <p>
+        Other gym cities: {" "}
+        {
+          gymCities
+            .filter((item) => item.slug !== city.slug)
+            .map((item, index, list) => (
+              <>
+                <a href={`/gyms/${item.slug}/`}>{item.name}</a>
+                {index < list.length - 1 ? ", " : "."}
+              </>
+            ))
+        }
+      </p>
+    </div>
+  </section>
+</Base>

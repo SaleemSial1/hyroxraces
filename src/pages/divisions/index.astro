@@ -1,0 +1,91 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { ageGroups, stations } from "../../data/site";
+import { photoById } from "../../data/photos";
+
+const title = "HYROX divisions and weights";
+const description =
+  "Season 26/27 HYROX divisions: Open, Pro, Doubles, Relay, and Adaptive, with singles loads in kilograms and pounds.";
+const hero = photoById("wall-balls");
+---
+
+<Base title={`${title} | hyroxraces.com`} description={description} image={`/images/${hero.file}.webp`}>
+  <PageHero
+    image={hero.file}
+    alt={hero.alt}
+    width={hero.width}
+    height={hero.height}
+    eyebrow="Divisions"
+    title="Open, Pro, doubles, relay"
+    lead="The running distance stays 8 km. The sled, the carry, the lunges, and the wall ball are what change."
+  />
+  <section class="band-light">
+    <div class="container prose">
+      <p>
+        Singles has four divisions: Women, Women Pro, Men, and Men Pro. Men open and women pro share one load column. Men pro is the heaviest. Pounds on this page are a conversion. One kilogram equals 2.2046226218 pounds, rounded to two decimal places. Season 26/27 prints kilograms.
+      </p>
+      <p>
+        Doubles is a pair: two men, two women, or one of each. The five divisions are Doubles Women, Doubles Women Pro, Doubles Men, Doubles Men Pro, and Doubles Mixed. Both partners run each kilometer together. Both enter a station together, share the work, and leave together. The pair’s finish time is the later of the two chips. Women’s doubles match women open. Mixed, men’s doubles, and women’s pro share the middle column. Men’s pro doubles match men pro.
+      </p>
+      <p>
+        Relay is four racers: four women, four men, or two and two. Each person runs 2 x 1 km and completes two stations. The team chooses the split, including back-to-back stations. Relay loads use two columns, women and men, at the open singles weights. There is no separate pro column.
+      </p>
+      <p>
+        Adaptive is a separate set of 13 divisions. The run or push between stations is still built on 1 km segments, with exceptions in that category. This page does not restate every classification.
+      </p>
+    </div>
+    <div class="container">
+      <div class="load-list" id="weights">
+        {
+          stations.map((station) => (
+            <section class="load" id={station.slug}>
+              <h3>
+                {station.no}. {station.name}
+              </h3>
+              <p class="work-line">
+                <span class="meas">{station.work}</span>
+              </p>
+              <p>{station.note}</p>
+              {station.loads && (
+                <ul class="loads">
+                  {station.loads.map((load) => (
+                    <li>
+                      <span class="who">{load.who}</span>
+                      <span class="kg">{load.kg}</span>
+                      <span class="lb">{load.lb}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+      <div class="prose">
+        <p>
+          Wall ball targets: women and women pro throw to 2.70 m (about 8 ft 10 in). Men and men pro throw to 3.00 m (about 9 ft 10 in). Feet and inches are conversions. A rep counts only when the squat is below parallel and the ball hits the correct target. There is no warning system: a rep is good, or it is a no-rep.
+        </p>
+        <h2>Age groups</h2>
+        <p>
+          You must be at least 16 on race day. Age groups step by five years, from Under 24 (16 to 24) through 85 to 89. They are your age on the day of that race. A doubles age group uses the average age of the pair.
+        </p>
+      </div>
+      <ul class="ages">
+        {ageGroups.map((group) => <li>{group}</li>)}
+      </ul>
+      <div class="prose">
+        <p>
+          Athletes may race Pro at regular events through the 80+ groups. For the World Championships, athletes aged 60 and above qualify through Open only, and they race that championship on Open weights.
+        </p>
+        <p>
+          Rankings use biological sex at birth. Someone who wants to take part without those rankings may register under their gender identity. Pregnant racers may start. The decision is theirs, and a doctor’s advice is recommended.
+        </p>
+        <h2>World Championships</h2>
+        <p>
+          Each division at a qualifying event offers one World Championship spot. The invitation has a 48 hour window. If it is not accepted, the place moves down. The Elite 15 is the fastest 15 racers in women pro and in men pro. Only that wave can become the overall world champion and win prize money. The prize amounts are not printed in the season text this site used, so they are not repeated here.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

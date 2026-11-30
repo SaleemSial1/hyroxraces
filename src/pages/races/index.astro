@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CityCards from "../../components/CityCards.astro";
+import { calendarUrl, checkedLabel, citiesIn } from "../../data/races";
+import { photoById } from "../../data/photos";
+
+const title = "HYROX race calendar: US and UK city guides";
+const description =
+  "HYROX race guides by city. Upcoming weekends in the United States and the United Kingdom, with the venue only when it is printed on hyrox.com.";
+const hero = photoById("city-london");
+const usa = citiesIn("usa");
+const uk = citiesIn("uk");
+---
+
+<Base title={title} description={description} image={`/images/${hero.file}.webp`}>
+  <PageHero
+    image={hero.file}
+    alt={hero.alt}
+    width={hero.width}
+    height={hero.height}
+    eyebrow="Race calendar"
+    title="HYROX races by city"
+    lead="The format does not change from city to city. The date and the hall do. These guides use only weekends and venues checked on hyrox.com."
+  >
+    <p class="hero-note">
+      <a href={calendarUrl} rel="noopener noreferrer">Check the official calendar</a>
+      before you travel or buy a ticket. Checked {checkedLabel}.
+    </p>
+  </PageHero>
+  <section class="band-light">
+    <div class="container">
+      <div class="section-intro">
+        <h2>United States</h2>
+        <p>City race guides for the searches people actually make, from Washington, D.C. and Tampa through New York, Chicago, Houston, and Miami.</p>
+      </div>
+      <CityCards cities={usa} />
+    </div>
+  </section>
+  <section class="band-night">
+    <div class="container">
+      <div class="section-intro">
+        <h2>United Kingdom</h2>
+        <p>London has two Season 26/27 weekends on the calendar. Cardiff is listed later in the spring.</p>
+      </div>
+      <CityCards cities={uk} />
+      <p class="section-note">
+        A gym that trains the stations is a different search. The <a href="/gyms/">gym finder</a> is kept separate from this calendar.
+      </p>
+    </div>
+  </section>
+</Base>

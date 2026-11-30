@@ -4,7 +4,7 @@ import "@fontsource/albert-sans/latin-400.css";
 import "@fontsource/albert-sans/latin-500.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "../styles/global.css";
-import { site, external, guides } from "../data/site";
+import { site, external, raceNav, gymNav } from "../data/site";
 
 interface Props {
   title: string;
@@ -17,7 +17,6 @@ const { title, description, robots = "index, follow", image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
-const nav = guides.filter((guide) => guide.nav);
 ---
 
 <!doctype html>
@@ -58,14 +57,17 @@ const nav = guides.filter((guide) => guide.nav);
         <nav class="desk-nav" aria-label="Primary">
           <ul>
             {
-              nav.map((item) => (
+              raceNav.map((item) => (
                 <li>
-                  <a href={`/${item.slug}/`} aria-current={path === `/${item.slug}/` ? "page" : undefined}>
-                    {item.nav}
+                  <a href={item.href} aria-current={path === item.href || path.startsWith(item.href) ? "page" : undefined}>
+                    {item.label}
                   </a>
                 </li>
               ))
             }
+            <li class="nav-gyms">
+              <a href={gymNav.href} aria-current={path.startsWith("/gyms/") ? "page" : undefined}>{gymNav.label}</a>
+            </li>
           </ul>
         </nav>
         <a class="btn btn-primary" href={external.findRace} rel="noopener noreferrer">Find a race</a>
@@ -74,12 +76,13 @@ const nav = guides.filter((guide) => guide.nav);
           <nav aria-label="Sections">
             <ul>
               {
-                nav.map((item) => (
+                raceNav.map((item) => (
                   <li>
-                    <a href={`/${item.slug}/`}>{item.nav}</a>
+                    <a href={item.href}>{item.label}</a>
                   </li>
                 ))
               }
+              <li class="nav-gyms"><a href={gymNav.href}>{gymNav.label}</a></li>
               <li><a href="/credits/">Credits</a></li>
             </ul>
           </nav>
@@ -100,18 +103,25 @@ const nav = guides.filter((guide) => guide.nav);
             <a href={external.results}>results.hyrox.com</a>.
           </p>
         </div>
-        <nav aria-label="Guides">
+        <nav aria-label="Races">
+          <p class="footer-label">Races</p>
           <ul>
             {
-              nav.map((item) => (
+              raceNav.map((item) => (
                 <li>
-                  <a href={`/${item.slug}/`}>{item.nav}</a>
+                  <a href={item.href}>{item.label}</a>
                 </li>
               ))
             }
-            <li><a href="/gyms/">Gyms</a></li>
-            <li><a href="/gear/">Gear</a></li>
-            <li><a href="/race-day/">Race day</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Gyms">
+          <p class="footer-label">Gyms</p>
+          <ul>
+            <li><a href={gymNav.href}>Gym finder</a></li>
+            <li><a href="/gyms/new-york/">New York</a></li>
+            <li><a href="/gyms/chicago/">Chicago</a></li>
+            <li><a href="/gyms/dallas/">Dallas</a></li>
           </ul>
         </nav>
         <nav aria-label="About this site">

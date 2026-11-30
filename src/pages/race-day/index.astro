@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { photoById } from "../../data/photos";
+import { calendarUrl } from "../../data/races";
+
+const title = "HYROX race day";
+const description =
+  "HYROX race day: the ankle chip, wave starts, and where to confirm the time for your city. Tickets stay on hyrox.com.";
+const hero = photoById("run");
+---
+
+<Base title={`${title} | hyroxraces.com`} description={description} image={`/images/${hero.file}.webp`}>
+  <PageHero
+    image={hero.file}
+    alt={hero.alt}
+    width={hero.width}
+    height={hero.height}
+    eyebrow="Race day"
+    title="The morning of a HYROX race"
+    lead="The chip, the wave, and the check-in are the same kind of job in every city. The clock time is not."
+  />
+  <section class="band-light">
+    <div class="container">
+      <div class="fact-grid">
+        <article class="fact">
+          <h2>Chip on the ankle</h2>
+          <p>The timing chip stays on an ankle for the whole race. The pair’s or the team’s rules still apply on top of that in doubles and relay.</p>
+        </article>
+        <article class="fact">
+          <h2>Start time on the arm</h2>
+          <p>Your start time is assigned before race day and checked again at check-in. It has to be visible on your arm.</p>
+        </article>
+        <article class="fact">
+          <h2>Waves</h2>
+          <p>“Every 10 minutes” is an example, not a promise that every race uses that gap. Starting in the wrong wave, without approval, is a disqualification.</p>
+        </article>
+      </div>
+      <div class="prose">
+        <p>
+          Bag drop, the exact wave gap, and spectator rules belong to the event you entered. Confirm them on the city page you are racing, then on <a href={calendarUrl} rel="noopener noreferrer">hyrox.com</a>. This site does not sell tickets.
+        </p>
+        <p>
+          The work itself is on <a href="/the-race/">how a race works</a>. If you are still choosing a city, start with the <a href="/races/">race calendar</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

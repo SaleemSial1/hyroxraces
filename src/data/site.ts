@@ -145,6 +145,16 @@ export const ageGroups = [
   "85 to 89",
 ];
 
+export const raceNav = [
+  { href: "/races/", label: "Races" },
+  { href: "/the-race/", label: "The race" },
+  { href: "/divisions/", label: "Divisions" },
+  { href: "/results/", label: "Results" },
+  { href: "/race-day/", label: "Race day" },
+];
+
+export const gymNav = { href: "/gyms/", label: "Gyms" };
+
 export type Guide = {
   slug: string;
   nav?: string;
@@ -157,100 +167,18 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
-    slug: "races",
-    nav: "Races",
-    title: "HYROX race calendar",
-    description:
-      "The hyroxraces.com race calendar is not live yet. Check cities and dates on the HYROX Find My Race page.",
-    heading: "Race calendar, not live yet",
-    paragraphs: [
-      "This calendar is not published yet. Race dates move, and a city page on this site will not list a weekend until that date has been checked on Find My Race.",
-      "Until then, the finder on hyrox.com is the place to see where a race is happening. Registration stays on hyrox.com. This site does not sell tickets.",
-    ],
-    links: [
-      { href: external.findRace, label: "Find My Race on hyrox.com", external: true },
-      { href: "/", label: "Back to the race guide" },
-    ],
-  },
-  {
-    slug: "divisions",
-    nav: "Divisions",
-    title: "HYROX divisions and weights",
-    description:
-      "A fuller divisions guide is in progress. The homepage already lists Season 26/27 singles loads in kilograms and pounds.",
-    heading: "Divisions, in more detail",
-    paragraphs: [
-      "The long guide to Open, Pro, Doubles, Relay, and Adaptive is not written yet. The homepage already carries the Season 26/27 singles loads, with pounds converted from the kilograms in the singles rulebook.",
-      "Doubles, relay, and adaptive loads live in their own Season 26/27 rulebooks. Read those PDFs before you enter, because a mixed pair and a relay team are not copies of the singles table.",
-    ],
-    links: [
-      { href: "/#weights", label: "Singles weights on the homepage" },
-      { href: external.doubles, label: "Doubles rulebook PDF", external: true },
-      { href: external.relay, label: "Relay rulebook PDF", external: true },
-      { href: external.adaptive, label: "Adaptive rulebook PDF", external: true },
-    ],
-  },
-  {
-    slug: "stations",
-    nav: "Stations",
-    title: "HYROX stations in order",
-    description:
-      "Station-by-station guides are in progress. The homepage lists the eight stations in race order from the Season 26/27 rulebook.",
-    heading: "Station guides, not live yet",
-    paragraphs: [
-      "Separate pages for the SkiErg, sleds, burpee broad jumps, row, farmers carry, sandbag lunges, wall balls, and the Roxzone are not written yet.",
-      "The homepage lists the eight stations in the order the Season 26/27 singles rulebook requires, with the work and the loads.",
-    ],
-    links: [
-      { href: "/#course", label: "The course order on the homepage" },
-      { href: external.singles, label: "Singles rulebook PDF", external: true },
-    ],
-  },
-  {
-    slug: "results",
-    nav: "Results",
-    title: "How to read HYROX results",
-    description:
-      "A guide to reading HYROX splits is in progress. Finish times are published at results.hyrox.com.",
-    heading: "Reading a results sheet",
-    paragraphs: [
-      "A walkthrough of splits, age-group places, and penalties is not written yet. Finish times themselves are published at results.hyrox.com, not on this site.",
-      "The Season 26/27 singles rulebook says results go up after the event, and that penalties can still be added or changed for up to 48 hours.",
-    ],
-    links: [
-      { href: external.results, label: "Results at results.hyrox.com", external: true },
-      { href: "/#results", label: "What the homepage says about results" },
-    ],
-  },
-  {
     slug: "training",
-    nav: "Training",
     title: "HYROX training guides",
     description:
       "Training guides are in progress. This site does not invent finish times or a training plan that the rulebook does not contain.",
     heading: "Training notes, not live yet",
     paragraphs: [
       "Beginner plans and station practice notes are not published yet. Nothing on this site will invent a finish time, a calorie figure, or a plan that pretends to come from the rulebook.",
-      "The race order and the Season 26/27 loads are on the homepage, which is the useful place to start while those guides are written.",
+      "The race order is on the how-a-race page. Season 26/27 loads are on the divisions page.",
     ],
     links: [
-      { href: "/#weights", label: "Season 26/27 loads" },
+      { href: "/the-race/", label: "How a race works" },
       { href: "/gyms/", label: "Gym finder" },
-    ],
-  },
-  {
-    slug: "gyms",
-    title: "HYROX gym finder",
-    description:
-      "The gym finder is not live yet. This site will not invent a count of training gyms.",
-    heading: "Gym finder, not live yet",
-    paragraphs: [
-      "A city-by-city finder for gyms that run this style of training is not live yet. This page will not guess how many gyms exist, or list a club that has not been checked.",
-      "Race weekends, which are a different question, are listed through Find My Race on hyrox.com.",
-    ],
-    links: [
-      { href: external.findRace, label: "Find a race on hyrox.com", external: true },
-      { href: "/training/", label: "Training notes" },
     ],
   },
   {
@@ -265,34 +193,23 @@ export const guides: Guide[] = [
     ],
     links: [
       { href: external.rulebooks, label: "Rulebooks on hyrox.com", external: true },
-      { href: "/race-day/", label: "Race day notes" },
-    ],
-  },
-  {
-    slug: "race-day",
-    title: "HYROX race day notes",
-    description:
-      "Race day notes are in progress. The Season 26/27 singles rulebook covers the timing chip, wave start, and check-in.",
-    heading: "Race day notes, not live yet",
-    paragraphs: [
-      "A spectator and race-morning guide is not written yet. Two facts from the Season 26/27 singles rulebook are already settled: the timing chip is worn on an ankle, and the start time has to be visible on the arm.",
-      "Wave times and bag drop still belong to the event you entered. Confirm them on hyrox.com for that city.",
-    ],
-    links: [
-      { href: external.findRace, label: "Find My Race on hyrox.com", external: true },
-      { href: external.singles, label: "Singles rulebook PDF", external: true },
+      { href: "/race-day/", label: "Race day" },
     ],
   },
 ];
 
 export const faqs: { q: string; a: string }[] = [
   {
+    q: "Where is the next HYROX race?",
+    a: "City guides on hyroxraces.com list a date and a venue only when those details are printed on hyrox.com. If the next weekend is not on the city page, check the official calendar at hyrox.com/find-my-race/. This site does not sell tickets.",
+  },
+  {
     q: "What is a HYROX race?",
     a: "A HYROX race is an indoor competition that pairs running with workout stations. You run, then you complete one station, and you repeat that pairing eight times. The Season 26/27 rulebooks describe the same order for singles, doubles, and relay.",
   },
   {
     q: "How far do you run?",
-    a: "The designated run is 8,000 meters, divided into eight segments of about 1,000 meters. A venue can split a segment into laps, and one lap can be shorter, as long as the segment still adds up. That is section 7.2 of the Season 26/27 singles rulebook. 8,000 meters is about 4.97 miles.",
+    a: "The designated run is 8,000 meters, divided into eight segments of about 1,000 meters. A venue can split a segment into laps, and one lap can be shorter, as long as the segment still adds up. 8,000 meters is about 4.97 miles.",
   },
   {
     q: "What are the eight stations, in order?",
@@ -304,7 +221,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How old do you have to be?",
-    a: "At least 16 on the day of the race. That precondition is in section 2.2 of the Season 26/27 singles rulebook.",
+    a: "At least 16 on the day of the race.",
   },
   {
     q: "How do age groups work?",
@@ -312,10 +229,10 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Where do I register, and where are results?",
-    a: "The singles rulebook says the only place to register is hyrox.com. Results are published at results.hyrox.com. This site does not sell tickets and does not host a results database. Penalties can still be added or changed for up to 48 hours after an event.",
+    a: "Register at hyrox.com. Results are published at results.hyrox.com. This site does not sell tickets and does not host a results database. Penalties can still be added or changed for up to 48 hours after an event.",
   },
   {
     q: "What is the Roxzone?",
-    a: "It is the part of the course between the run and the stations, with an IN arch and an OUT arch. Entering through the OUT arch, or leaving through the IN arch, is a 2 minute penalty each time. The Season 26/27 singles rulebook does not print one fixed Roxzone length.",
+    a: "It is the part of the course between the run and the stations, with an IN arch and an OUT arch. Entering through the OUT arch, or leaving through the IN arch, is a 2 minute penalty each time. Season 26/27 does not print one fixed Roxzone length.",
   },
 ];

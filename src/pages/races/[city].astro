@@ -1,0 +1,146 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CityCards from "../../components/CityCards.astro";
+import { calendarUrl, checkedLabel, cities, cityBySlug, type CityRace } from "../../data/races";
+import { photoById } from "../../data/photos";
+
+export function getStaticPaths() {
+  return cities.map((city) => ({ params: { city: city.slug }, props: { city } }));
+}
+
+interface Props {
+  city: CityRace;
+}
+
+const { city } = Astro.props;
+const photo = photoById(city.image);
+const upcoming = city.windows.filter((window) => !window.passed);
+const passed = city.windows.filter((window) => window.passed);
+const others = cities.filter((item) => item.countrySlug === city.countrySlug && item.slug !== city.slug);
+const title = `HYROX ${city.name}: race guide, date and venue`;
+const description = `HYROX ${city.name} race guide. The date and venue are included only when hyrox.com has printed them. Tickets stay on hyrox.com.`;
+
+const events = upcoming
+  .filter((window) => window.venue)
+  .map((window) => ({
+    "@type": "Event",
+    name: `HYROX ${city.name}`,
+    startDate: window.start,
+    endDate: window.end,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: window.venue,
+      address: window.address,
+    },
+    url: window.href,
+    organizer: { "@type": "Organization", name: "HYROX", url: "https://hyrox.com/" },
+  }));
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: title,
+      url: `https://hyroxraces.com/races/${city.slug}/`,
+      description,
+    },
+    ...events,
+  ],
+};
+---
+
+<Base title={`${title} | hyroxraces.com`} description={description} image={`/images/${photo.file}.webp`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+  <PageHero
+    image={photo.file}
+    alt={photo.alt}
+    width={photo.width}
+    height={photo.height}
+    eyebrow={`${city.country} race guide`}
+    title={`HYROX ${city.name}`}
+    lead="Same eight runs and eight stations as every other city. What changes is the hall and the weekend."
+  />
+  <section class="band-light">
+    <div class="container">
+      <div class="fact-grid">
+        {
+          upcoming.map((window) => (
+            <article class="fact">
+              <p class="eyebrow">Next listed weekend</p>
+              <h2>{window.label}</h2>
+              {window.venue ? (
+                <p>
+                  {window.venue}
+                  {window.address ? `, ${window.address}` : ""}.
+                </p>
+              ) : (
+                <p>A venue was not printed on the listing we checked.</p>
+              )}
+              {window.href && (
+                <p>
+                  <a href={window.href} rel="noopener noreferrer">Event page on hyrox.com</a>
+                </p>
+              )}
+            </article>
+          ))
+        }
+        {
+          passed.map((window) => (
+            <article class="fact">
+              <p class="eyebrow">Already run</p>
+              <h2>{window.label}</h2>
+              {window.venue ? (
+                <p>
+                  The Season 26/27 page listed {window.venue}
+                  {window.address ? `, ${window.address}` : ""}. That weekend has passed.
+                </p>
+              ) : (
+                <p>A HYROX page named this weekend. It has passed, and that page did not print a venue.</p>
+              )}
+              <p>
+                <a href={calendarUrl} rel="noopener noreferrer">Check the official calendar</a> for the next {city.name} race.
+              </p>
+            </article>
+          ))
+        }
+        {
+          city.windows.length === 0 && (
+            <article class="fact">
+              <p class="eyebrow">Date</p>
+              <h2>Still to come</h2>
+              <p>{city.pending}</p>
+              <p>
+                <a href={calendarUrl} rel="noopener noreferrer">Check the official calendar</a>.
+              </p>
+            </article>
+          )
+        }
+      </div>
+      {city.pending && city.windows.length > 0 && <p class="section-note">{city.pending}</p>}
+      <div class="prose">
+        <h2>What stays the same in {city.name}</h2>
+        <p>
+          You still run about 1 km, then complete one station, eight times. Open, Pro, Doubles, Relay, and Adaptive are the ways in. The loads for Season 26/27 are on the <a href="/divisions/">divisions page</a>, in kilograms and pounds. How the course is built is on <a href="/the-race/">how a race works</a>.
+        </p>
+        <p>
+          This site does not sell tickets. Registration stays on <a href="https://hyrox.com/" rel="noopener noreferrer">hyrox.com</a>. Finish times for {city.name} are published at <a href="https://results.hyrox.com/" rel="noopener noreferrer">results.hyrox.com</a>, not here. Race-morning rules, including the ankle chip, are on the <a href="/race-day/">race day page</a>.
+        </p>
+        <p>
+          Dates move. <a href={calendarUrl} rel="noopener noreferrer">Check the official calendar</a> before you book travel. Checked {checkedLabel}.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="band-night">
+    <div class="container">
+      <div class="section-intro">
+        <h2>More {city.country} races</h2>
+      </div>
+      <CityCards cities={others} />
+    </div>
+  </section>
+</Base>
