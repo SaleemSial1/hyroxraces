@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import { photos } from "../../data/photos";
+
+const title = "Photo credits | hyroxraces.com";
+const description =
+  "Photographers and licenses for the training pictures on hyroxraces.com. None of the pictures are from HYROX events.";
+---
+
+<Base title={title} description={description}>
+  <article class="container sheet narrow">
+    <h1>Photo credits</h1>
+    <p>
+      The pictures on this site are training photographs from Pexels. They are downloaded into this site, not hotlinked. None of them are HYROX logos or photographs from HYROX events. Each one is free to use under the Pexels License.
+    </p>
+    <ul class="credits">
+      {
+        photos.map((photo) => (
+          <li>
+            <img
+              src={`/images/${photo.file === "hero" ? "hero-800" : photo.file}.webp`}
+              alt=""
+              width={photo.file === "hero" ? 800 : photo.width}
+              height={photo.file === "hero" ? 500 : photo.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <p>
+                <strong>{photo.use}.</strong> {photo.alt}.
+              </p>
+              <p>
+                {photo.photographer}, <a href={photo.page}>{photo.source}</a>.{" "}
+                <a href={photo.licenseUrl}>{photo.license}</a>.
+              </p>
+              {photo.note && <p>{photo.note}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Base>

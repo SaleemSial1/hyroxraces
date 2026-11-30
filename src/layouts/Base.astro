@@ -10,10 +10,12 @@ interface Props {
   title: string;
   description: string;
   robots?: string;
+  image?: string;
 }
 
-const { title, description, robots = "index, follow" } = Astro.props;
+const { title, description, robots = "index, follow", image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
 const nav = guides.filter((guide) => guide.nav);
 ---
@@ -28,16 +30,24 @@ const nav = guides.filter((guide) => guide.nav);
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#12182a" />
+    <meta name="theme-color" content="#10141f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary" />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>
@@ -70,6 +80,7 @@ const nav = guides.filter((guide) => guide.nav);
                   </li>
                 ))
               }
+              <li><a href="/credits/">Credits</a></li>
             </ul>
           </nav>
         </details>
@@ -79,26 +90,61 @@ const nav = guides.filter((guide) => guide.nav);
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container">
-        <p>{site.disclaimer}</p>
-        <p>
-          HYROX is a trademark of its owner. Tickets and registration are on
-          <a href={external.home}>hyrox.com</a>. Results are on
-          <a href={external.results}>results.hyrox.com</a>.
-        </p>
-        <nav class="footer-nav" aria-label="Footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="/">hyroxraces</a>
+          <p>{site.disclaimer}</p>
+          <p>
+            HYROX is a trademark of its owner. Tickets and registration are on
+            <a href={external.home}>hyrox.com</a>. Results are on
+            <a href={external.results}>results.hyrox.com</a>.
+          </p>
+        </div>
+        <nav aria-label="Guides">
           <ul>
-            <li><a href="/about/">About</a></li>
-            <li><a href="/disclaimer/">Disclaimer</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/privacy/">Privacy</a></li>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={`/${item.slug}/`}>{item.nav}</a>
+                </li>
+              ))
+            }
             <li><a href="/gyms/">Gyms</a></li>
             <li><a href="/gear/">Gear</a></li>
             <li><a href="/race-day/">Race day</a></li>
           </ul>
         </nav>
-        <p class="checked">Published by {site.owner}.</p>
+        <nav aria-label="About this site">
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/credits/">Photo credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container footer-end">
+        <p>Published by {site.owner}.</p>
       </div>
     </footer>
+    <script is:inline>
+      if (document.documentElement.classList.contains("js") && document.documentElement.classList.contains("motion")) {
+        const nodes = document.querySelectorAll(".reveal");
+        if (nodes.length && "IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              }
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+          );
+          nodes.forEach((node) => io.observe(node));
+        }
+      }
+    </script>
   </body>
 </html>

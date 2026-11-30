@@ -37,6 +37,13 @@
   --color-accent-ink: oklch(16% 0.080 260);
   --color-accent-deep: oklch(42% 0.120 135);
   --color-focus: oklch(42% 0.120 135);
+  --color-night: oklch(13% 0.045 262);
+  --color-night-2: oklch(18% 0.040 260);
+  --color-on-night: oklch(97% 0.006 250);
+  --color-on-night-dim: oklch(84% 0.018 250);
+  --color-line-on-night: oklch(100% 0 0 / 0.14);
+  --color-line-on-night-strong: oklch(100% 0 0 / 0.16);
+  --color-plate: oklch(10% 0.04 262 / 0.92);
   --font-display: "Saira Condensed", sans-serif;
   --font-body: "Albert Sans", ui-sans-serif, sans-serif;
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;

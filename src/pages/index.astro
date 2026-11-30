@@ -1,10 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
+import Picture from "../components/Picture.astro";
 import { site, external, stations, ageGroups, faqs } from "../data/site";
+import { photoById } from "../data/photos";
 
 const title = "HYROX race guide: format, stations, weights and divisions";
 const description =
   "Independent guide to a HYROX race: eight runs, eight stations, Season 26/27 divisions and weights in kg and lb, plus where to find and enter a race.";
+
+const hero = photoById("hero");
+const run = photoById("run");
 
 const schema = {
   "@context": "https://schema.org",
@@ -47,13 +52,46 @@ const planned = [
   { href: "/gear/", label: "Gear" },
   { href: "/race-day/", label: "Race day" },
 ];
+
+const jumps = [
+  { href: "#format", label: "What a HYROX race is" },
+  { href: "#stations", label: "Eight stations" },
+  { href: "#weights", label: "Season 26/27 loads" },
+  { href: "#divisions", label: "Divisions" },
+  { href: "#ages", label: "Age groups" },
+  { href: "#near", label: "Find a race" },
+  { href: "#results", label: "Results" },
+  { href: "#worlds", label: "World Championships" },
+  { href: "#faq", label: "Questions" },
+  { href: "#sources", label: "Sources" },
+];
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image="/images/hero-1600.webp">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/hero-1600.avif"
+    type="image/avif"
+    imagesrcset="/images/hero-800.avif 800w, /images/hero-1600.avif 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
+    <Picture
+      class="hero-media"
+      base="hero"
+      widths={[800, 1600]}
+      alt={hero.alt}
+      width={hero.width}
+      height={hero.height}
+      eager
+      sizes="100vw"
+    />
+    <div class="hero-grid">
+      <div class="hero-copy">
         <h1>The HYROX race, station by station</h1>
         <p class="lead">Eight runs, eight stations, same order worldwide.</p>
         <div class="actions">
@@ -62,9 +100,7 @@ const planned = [
         </div>
       </div>
       <figure class="course" id="course" aria-label="Race order: a 1 km run before each of eight stations">
-        <figcaption>
-          A run of about 1 km comes before every station. Wall balls are last.
-        </figcaption>
+        <figcaption>A run of about 1 km comes before every station. Wall balls are last.</figcaption>
         <ol>
           {
             stations.map((station) => (
@@ -83,63 +119,86 @@ const planned = [
     </div>
   </section>
 
-  <div class="container read">
-    <nav class="contents" aria-label="On this page">
-      <ol>
-        <li><a href="#format">What a HYROX race is</a></li>
-        <li><a href="#weights">Season 26/27 loads</a></li>
-        <li><a href="#divisions">Divisions</a></li>
-        <li><a href="#ages">Age groups</a></li>
-        <li><a href="#near">Find a race</a></li>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#worlds">World Championships</a></li>
-        <li><a href="#faq">Questions</a></li>
-        <li><a href="#sources">Sources</a></li>
-      </ol>
-    </nav>
-  <article class="sheet prose">
-    <p class="independence">{site.disclaimer}</p>
+  <section class="band-light" id="format">
+    <div class="container">
+      <nav class="jump" aria-label="On this page">
+        <ol>
+          {jumps.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <div class="prose">
+        <p>{site.disclaimer}</p>
+        <h2>What is HYROX?</h2>
+        <p>
+          A HYROX race is an indoor fitness competition built from running and functional stations. The Season 26/27 singles rulebook puts it in one sequence: a 1 km run, then one station, repeated until you have covered 8 km of running and all eight stations. Doubles and relay use that same order. The run does not get shorter in Pro.
+        </p>
+        <p>
+          The format page on hyrox.com describes the same pairing, hosted indoors in large halls, and kept consistent from city to city so finish times can be compared. The about page there calls it a fitness race for every body, with Open, Pro, Doubles, and Relay as the ways to enter. Adaptive racing has its own rulebook.
+        </p>
+        <p>
+          The singles rulebook credits the idea to Christian Toetzke and the race design, including the rulebook itself, to Mintra Tilly. The about page also names Moritz Furste alongside Toetzke.
+        </p>
+        <p>
+          You do not choose the station order. A valid finish means every run segment and every station, in order, with the timing chip on an ankle. Miss an entire station, leave a station unfinished, or skip a 1 km run, and the result is a disqualification. Stations taken out of order can be corrected before wall balls, with a 3 minute penalty. More than one station out of order is a disqualification. Those rules are in section 12 of the singles rulebook.
+        </p>
+        <h2>Eight runs, then eight stations</h2>
+        <p>
+          The work, in race order, is SkiErg 1,000 m, sled push 4 x 12.5 m, sled pull 4 x 12.5 m, burpee broad jumps 80 m, row 1,000 m, kettlebell farmers carry 200 m, sandbag lunges 100 m, and wall balls for 100 reps. Section 4.1 prints the sled lengths as 12,5 m. That is 12.5 meters, four times, 50 meters in total, and the kilogram figure includes the sled.
+        </p>
+        <p>
+          The run needs a careful reading. Section 7.2 says the designated running distance is 8,000 meters, split into eight segments of approximately 1,000 meters. A venue may use several laps for one segment. The first or last lap can be short, as long as the missing meters are made up inside that segment so the 8,000 meters still happen. So “1 km” is the design of the race, and “about 1,000 meters” is the wording in the rulebook. 8,000 meters is about 4.97 miles.
+        </p>
+        <p>
+          The Roxzone sits between the run course and the stations. It has an IN arch and an OUT arch. Going in through the OUT arch, or out through the IN arch, costs 2 minutes each time. The singles rulebook does not print one fixed Roxzone distance, and it says the Roxzone design can be changed. A station-by-station guide, including the Roxzone, is <a href="/stations/">in progress</a>.
+        </p>
+        <p>
+          On the run course a line splits a fast lane from a larger running lane. Racers at a 4:00 per kilometer pace or faster are required to use the fast lane. The SkiErg and the rower both start with the damper at 6. You may change it during the piece.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section id="format">
-      <h2>What is HYROX?</h2>
-      <p>
-        A HYROX race is an indoor fitness competition built from running and functional stations. The Season 26/27 singles rulebook puts it in one sequence: a 1 km run, then one station, repeated until you have covered 8 km of running and all eight stations. Doubles and relay use that same order. The run does not get shorter in Pro.
-      </p>
-      <p>
-        The format page on hyrox.com describes the same pairing, hosted indoors in large halls, and kept consistent from city to city so finish times can be compared. The about page there calls it a fitness race for every body, with Open, Pro, Doubles, and Relay as the ways to enter. Adaptive racing has its own rulebook.
-      </p>
-      <p>
-        The singles rulebook credits the idea to Christian Toetzke and the race design, including the rulebook itself, to Mintra Tilly. The about page also names Moritz Furste alongside Toetzke.
-      </p>
-      <p>
-        You do not choose the station order. A valid finish means every run segment and every station, in order, with the timing chip on an ankle. Miss an entire station, leave a station unfinished, or skip a 1 km run, and the result is a disqualification. Stations taken out of order can be corrected before wall balls, with a 3 minute penalty. More than one station out of order is a disqualification. Those rules are in section 12 of the singles rulebook.
-      </p>
-    </section>
+  <section class="band-night reveal" id="stations">
+    <div class="container">
+      <div class="section-intro">
+        <h2>The eight stations</h2>
+        <p>
+          Photographs are licensed gym pictures, not photographs from a race. Names and credits are on the <a href="/credits/">credits page</a>. The order below is the race order.
+        </p>
+      </div>
+      <div class="station-grid">
+        {
+          stations.map((station) => {
+            const photo = photoById(station.slug);
+            return (
+              <a class:list={["station-card", station.no === "08" && "is-focal"]} href={`#${station.slug}`}>
+                <Picture base={photo.file} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 70rem) 22vw, (min-width: 40rem) 46vw, 100vw" />
+                <span class="card-meta">
+                  <span class="no">{station.no}</span>
+                  <span class="name">{station.name}</span>
+                  <span class="work meas">{station.work}</span>
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>Eight runs, then eight stations</h2>
-      <p>
-        The work, in race order, is SkiErg 1,000 m, sled push 4 x 12.5 m, sled pull 4 x 12.5 m, burpee broad jumps 80 m, row 1,000 m, kettlebell farmers carry 200 m, sandbag lunges 100 m, and wall balls for 100 reps. Section 4.1 prints the sled lengths as 12,5 m. That is 12.5 meters, four times, 50 meters in total, and the kilogram figure includes the sled.
-      </p>
-      <p>
-        The run needs a careful reading. Section 7.2 says the designated running distance is 8,000 meters, split into eight segments of approximately 1,000 meters. A venue may use several laps for one segment. The first or last lap can be short, as long as the missing meters are made up inside that segment so the 8,000 meters still happen. So “1 km” is the design of the race, and “about 1,000 meters” is the wording in the rulebook. 8,000 meters is about 4.97 miles.
-      </p>
-      <p>
-        The Roxzone sits between the run course and the stations. It has an IN arch and an OUT arch. Going in through the OUT arch, or out through the IN arch, costs 2 minutes each time. The singles rulebook does not print one fixed Roxzone distance, and it says the Roxzone design can be changed. A station-by-station guide, including the Roxzone, is <a href="/stations/">in progress</a>.
-      </p>
-      <p>
-        On the run course a line splits a fast lane from a larger running lane. Racers at a 4:00 per kilometer pace or faster are required to use the fast lane. The SkiErg and the rower both start with the damper at 6. You may change it during the piece.
-      </p>
-    </section>
-
-    <section id="weights">
-      <h2>Season 26/27 singles loads</h2>
-      <p>
-        These kilograms are printed in section 4.1 of the Season 26/27 singles rulebook. Pounds are a conversion for readers in the United States. One kilogram equals 2.2046226218 pounds, and the figures below are rounded to two decimal places. The rulebook does not print pounds.
-      </p>
-      <p>
-        The table groups men open with women pro. Women open is the first column. Men pro is the heaviest. Running stays 8 km in all four.
-      </p>
+  <section class="band-light reveal" id="weights">
+    <div class="container">
+      <div class="prose">
+        <h2>Season 26/27 singles loads</h2>
+        <p>
+          These kilograms are printed in section 4.1 of the Season 26/27 singles rulebook. Pounds are a conversion for readers in the United States. One kilogram equals 2.2046226218 pounds, and the figures below are rounded to two decimal places. The rulebook does not print pounds.
+        </p>
+        <p>
+          The table groups men open with women pro. Women open is the first column. Men pro is the heaviest. Running stays 8 km in all four.
+        </p>
+      </div>
       <div class="load-list">
         {
           stations.map((station) => (
@@ -166,12 +225,16 @@ const planned = [
           ))
         }
       </div>
-      <p>
-        Wall ball targets, from section 8.8: women and women pro throw to 2.70 m (about 8 ft 10 in). Men and men pro throw to 3.00 m (about 9 ft 10 in). Feet and inches are conversions. The rulebook prints meters. A rep counts only when the squat is below parallel and the ball hits the correct target. There is no warning system on wall balls: a rep is good, or it is a no-rep.
-      </p>
-    </section>
+      <div class="prose">
+        <p>
+          Wall ball targets, from section 8.8: women and women pro throw to 2.70 m (about 8 ft 10 in). Men and men pro throw to 3.00 m (about 9 ft 10 in). Feet and inches are conversions. The rulebook prints meters. A rep counts only when the squat is below parallel and the ball hits the correct target. There is no warning system on wall balls: a rep is good, or it is a no-rep.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section id="divisions">
+  <section class="band-night reveal" id="divisions">
+    <div class="container prose">
       <h2>Open, Pro, doubles, relay</h2>
       <p>
         Singles has four divisions: Women, Women Pro, Men, and Men Pro. You start in a wave with your own division. The format page describes Open as the standard race and Pro as the heavier one, and it says you can enter any division you choose. This site will not tell you which one you “should” pick. The loads above are the difference.
@@ -192,25 +255,34 @@ const planned = [
         <a href={external.relay}>relay</a>,
         <a href={external.adaptive}>adaptive</a>.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section id="ages">
-      <h2>Age groups, from 16 upward</h2>
-      <p>
-        You must be at least 16 on race day. That is section 2.2 of the singles rulebook. Age groups are set by your age on the day of that race, in five-year steps, through 85 to 89. They are not broad bands such as under 40 or 40 to 49.
-      </p>
+  <section class="band-light reveal" id="ages">
+    <div class="container">
+      <div class="prose">
+        <h2>Age groups, from 16 upward</h2>
+        <p>
+          You must be at least 16 on race day. That is section 2.2 of the singles rulebook. Age groups are set by your age on the day of that race, in five-year steps, through 85 to 89. They are not broad bands such as under 40 or 40 to 49.
+        </p>
+      </div>
       <ul class="ages">
         {ageGroups.map((group) => <li>{group}</li>)}
       </ul>
-      <p>
-        Athletes may compete in Pro at regular races up to and including the 80+ groups, and they can still place in those Pro age groups. For the World Championships, athletes aged 60 and above qualify through Open only, and they race the championship on Open weights. A doubles age group uses the average age of the two partners, not each person’s own age.
-      </p>
-      <p>
-        The singles rulebook says rankings use biological sex at birth. Someone who wants to take part without being included in those rankings may register under their gender identity. Pregnant racers are allowed to start. The same section says the decision sits with them, and it recommends talking to a doctor first.
-      </p>
-    </section>
+      <div class="prose">
+        <p>
+          Athletes may compete in Pro at regular races up to and including the 80+ groups, and they can still place in those Pro age groups. For the World Championships, athletes aged 60 and above qualify through Open only, and they race the championship on Open weights. A doubles age group uses the average age of the two partners, not each person’s own age.
+        </p>
+        <p>
+          The singles rulebook says rankings use biological sex at birth. Someone who wants to take part without being included in those rankings may register under their gender identity. Pregnant racers are allowed to start. The same section says the decision sits with them, and it recommends talking to a doctor first.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section id="near">
+  <section class="band-run reveal" id="near">
+    <Picture class="band-run-media" base={run.file} alt={run.alt} width={run.width} height={run.height} sizes="100vw" />
+    <div class="container band-run-copy prose">
       <h2>A HYROX race near you</h2>
       <p>
         People searching for a HYROX near me, or for HYROX events and a HYROX competition in their city, usually need three things: the next date, the division list, and the registration page. Dates change. This site does not keep a live calendar yet, and it will not invent one.
@@ -221,9 +293,12 @@ const planned = [
       <p>
         Waves start on a schedule. The singles rulebook gives “every 10 minutes” as an example, not as a promise that every race uses that gap. Your start time is assigned before race day and checked again at check-in. It has to be visible on your arm. Starting in the wrong wave, without approval, is a disqualification. The chip stays on an ankle for the whole race. Race-morning notes are <a href="/race-day/">in progress</a>.
       </p>
-    </section>
+      <p><a class="btn btn-primary" href={external.findRace} rel="noopener noreferrer">Find a race</a></p>
+    </div>
+  </section>
 
-    <section id="results">
+  <section class="band-light reveal" id="results">
+    <div class="container prose">
       <h2>Results, penalties, rankings</h2>
       <p>
         Ranking is by fastest time in the division, then again inside each age group. If you race the same division twice at one event, only the faster time counts, and you cannot podium more than once in that division at that race. Results are published at <a href={external.results}>results.hyrox.com</a> after the event. On 30 November 2026 that address redirected to the season 9 path. Penalties can still be added or amended for up to 48 hours.
@@ -231,20 +306,16 @@ const planned = [
       <p>
         Missing run laps draw a time penalty of 3 to 7 minutes per lap. The amount depends on the venue. The rulebook uses 5 minutes only as an example, so this page does not treat 5 minutes as the universal number. A guide to reading splits is <a href="/results/">in progress</a>. This site does not republish finish times.
       </p>
-    </section>
 
-    <section id="worlds">
-      <h2>World Championships and the Elite 15</h2>
+      <h2 id="worlds">World Championships and the Elite 15</h2>
       <p>
         The singles rulebook calls the World Championships the highlight of the season. A racer at a regular event can qualify, but the spots are limited: each division at a qualifying event offers one World Championship spot. The invitation has a 48 hour window. If it is not accepted, the place moves down. The rolldown rules are in section 5.3, and they are more detailed than that summary, including a limit on offers to athletes without a licence.
       </p>
       <p>
         The Elite 15 is a separate start wave made of the fastest 15 racers in women pro and in men pro over the season. The rulebook says only that wave can become the overall world champion and win prize money. It does not print the prize amounts. Those are left to the Elite 15 guide for that championship.
       </p>
-    </section>
 
-    <section id="site">
-      <h2>What this site is for</h2>
+      <h2 id="site">What this site is for</h2>
       <p>
         hyroxraces.com is a fan guide to the race itself: the order, the loads in kilograms and pounds, the divisions, and a path to the next event. It is not a ticket seller, a results database, or a substitute for the rulebook. Training notes, gear, and city pages are still being written. Nothing here uses a HYROX logo or a photograph from the events.
       </p>
@@ -260,40 +331,39 @@ const planned = [
       <p>
         Read the <a href="/about/">about page</a> and the <a href="/disclaimer/">disclaimer</a> if you want the short version of who publishes this and what it refuses to claim.
       </p>
-    </section>
 
-    <section class="faq" id="faq">
-      <h2>Questions people ask before entering</h2>
-      {
-        faqs.map((item) => (
-          <div>
-            <h3>{item.q}</h3>
-            <p>{item.a}</p>
-          </div>
-        ))
-      }
-    </section>
+      <div class="faq" id="faq">
+        <h2>Questions people ask before entering</h2>
+        {
+          faqs.map((item) => (
+            <div>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))
+        }
+      </div>
 
-    <section id="sources">
-      <h2>Sources checked 30 November 2026</h2>
-      <p>
-        Every weight, distance, age group, and penalty on this page comes from the pages below. If a later season changes a number, the new rulebook wins.
-      </p>
-      <ul class="sources">
-        <li><a href={external.singles}>Season 26/27 singles rulebook (PDF)</a></li>
-        <li><a href={external.doubles}>Season 26/27 doubles rulebook (PDF)</a></li>
-        <li><a href={external.relay}>Season 26/27 relay rulebook (PDF)</a></li>
-        <li><a href={external.adaptive}>Season 26/27 adaptive rulebook (PDF)</a></li>
-        <li><a href={external.rulebooks}>Rulebooks index on hyrox.com</a></li>
-        <li><a href={external.format}>The fitness race, format and divisions</a></li>
-        <li><a href={external.aboutRace}>About the fitness race</a></li>
-        <li><a href={external.findRace}>Find My Race</a></li>
-        <li><a href={external.results}>Results</a></li>
-      </ul>
-      <p class="checked">
-        Checked <time datetime={site.checked}>{site.checkedLabel}</time>.
-      </p>
-    </section>
-  </article>
-  </div>
+      <div id="sources">
+        <h2>Sources checked 30 November 2026</h2>
+        <p>
+          Every weight, distance, age group, and penalty on this page comes from the pages below. If a later season changes a number, the new rulebook wins.
+        </p>
+        <ul class="sources">
+          <li><a href={external.singles}>Season 26/27 singles rulebook (PDF)</a></li>
+          <li><a href={external.doubles}>Season 26/27 doubles rulebook (PDF)</a></li>
+          <li><a href={external.relay}>Season 26/27 relay rulebook (PDF)</a></li>
+          <li><a href={external.adaptive}>Season 26/27 adaptive rulebook (PDF)</a></li>
+          <li><a href={external.rulebooks}>Rulebooks index on hyrox.com</a></li>
+          <li><a href={external.format}>The fitness race, format and divisions</a></li>
+          <li><a href={external.aboutRace}>About the fitness race</a></li>
+          <li><a href={external.findRace}>Find My Race</a></li>
+          <li><a href={external.results}>Results</a></li>
+        </ul>
+        <p class="checked">
+          Checked <time datetime={site.checked}>{site.checkedLabel}</time>.
+        </p>
+      </div>
+    </div>
+  </section>
 </Base>

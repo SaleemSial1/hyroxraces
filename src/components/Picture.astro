@@ -1,0 +1,46 @@
+---
+interface Props {
+  base: string;
+  alt: string;
+  width: number;
+  height: number;
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+  widths?: number[];
+}
+
+const {
+  base,
+  alt,
+  width,
+  height,
+  eager = false,
+  sizes = "(min-width: 70rem) 22vw, (min-width: 40rem) 46vw, 100vw",
+  class: className,
+  widths,
+} = Astro.props;
+
+const avif = widths
+  ? widths.map((w) => `/images/${base}-${w}.avif ${w}w`).join(", ")
+  : `/images/${base}.avif`;
+const webp = widths
+  ? widths.map((w) => `/images/${base}-${w}.webp ${w}w`).join(", ")
+  : `/images/${base}.webp`;
+const fallback = widths ? `/images/${base}-${widths[widths.length - 1]}.webp` : `/images/${base}.webp`;
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={avif} sizes={widths ? sizes : undefined} />
+  <source type="image/webp" srcset={webp} sizes={widths ? sizes : undefined} />
+  <img
+    src={fallback}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : undefined}
+    sizes={sizes}
+  />
+</picture>
