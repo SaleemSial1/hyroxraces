@@ -600,6 +600,10 @@ p + p {
   margin-top: var(--space-2xl);
 }
 
+.prose h3 {
+  margin-top: var(--space-xl);
+}
+
 .prose > h2:first-child,
 .prose > p:first-child + h2 {
   margin-top: var(--space-xl);
