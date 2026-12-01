@@ -2,41 +2,28 @@
 
 Independent guide to the HYROX race. Not affiliated with HYROX or Upsolut Sports.
 
-The site is a static [Astro](https://astro.build/) project. Hostinger shared hosting serves the built files. There is no server process in production.
+The site is plain HTML and CSS. There is no build step and no Node process.
 
-## Build
+## Hostinger
 
-```bash
-npm install
-npm run build
-```
-
-`npm run build` writes a fully static site to `dist/`. Upload the **contents** of `dist/` into the domain document root (`public_html` for the main domain), not the `dist` folder itself.
+Connect the Git repository and deploy with no build command. The repository root is the site.
 
 | Setting | Value |
 | --- | --- |
 | Hosting | Hostinger shared hosting (Apache) |
-| Node.js for the build | 22 (see `.node-version`) |
-| Build command | `npm run build` |
-| Upload | everything inside `dist/` |
+| Build command | none |
+| Publish directory | `/` (the repository root) |
+| Node.js | not used |
 | Environment variables | none |
 
-Apache reads `dist/.htaccess` (copied from `public/.htaccess`) for clean URLs, the custom 404 page, gzip, and cache headers. A folder such as `about/index.html` is served at `/about/`. A missing path uses `/404.html`.
-
-You can build on your own computer and upload `dist/` with the Hostinger file manager or FTP. If the hPanel Node.js app is used only to run the build, the public directory should still be the static `dist` output, not a long-running Node server.
+Apache reads `.htaccess` for clean URLs, the custom 404 page, gzip, and cache headers. A folder such as `races/london/excel/index.html` is served at `/races/london/excel/`. A missing path uses `/404.html`.
 
 ## Local
 
-```bash
-npm install
-npm run dev
-```
-
-The dev server listens on port 4321.
-
-Production output:
+Serve this folder with any static file server:
 
 ```bash
-npm run build
-npm run preview
+python3 -m http.server 4321
 ```
+
+Then open http://127.0.0.1:4321/

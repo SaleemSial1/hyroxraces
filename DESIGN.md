@@ -2,6 +2,8 @@
 
 hyroxraces.com is an independent race guide with the pace of a sports editorial, not a plain document and not a luxury landing page.
 
+The pages are plain HTML. Shared styles live in `/css/style.css` (self-hosted fonts, then the colour and type tokens, then the layout). There is no build step.
+
 ## Direction
 
 Hallmark Sport stays the system: cool night ink, concrete paper, Saira Condensed, Albert Sans, and one volt fill. The ui-ux-pro-max search had pointed at liquid glass, a luxury serif, and gold. That combination is the cream-and-serif cluster Hallmark and Impeccable treat as a default, so it was not used. The premium feel comes from a full-bleed photograph, a left-weighted gradient so the type stays readable, a course plate over the picture, and a dark/light rhythm. Depth is a hard overlap, not a blur.
@@ -16,4 +18,4 @@ The first screen is the course: a 1 km run, then a station, eight times, set on 
 
 ## Type
 
-Display is uppercase Saira Condensed. Body is Albert Sans. JetBrains Mono is only for measurements. The header is the one sticky element.
+Display is uppercase Saira Condensed. Body is Albert Sans. JetBrains Mono is only for measurements. The header is the one sticky element. The four font files in `/fonts/` are the Latin woff2 files previously loaded through Fontsource.
