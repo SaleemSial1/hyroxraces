@@ -898,6 +898,32 @@ table.data td.time {
   white-space: nowrap;
 }
 
+table.data.schedule {
+  width: auto;
+  min-width: 0;
+  max-width: 34rem;
+}
+
+table.data.schedule th,
+table.data.schedule td {
+  padding: 0.45rem 0.9rem;
+}
+
+table.data.schedule td:last-child {
+  white-space: nowrap;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.schedule-grid .schedule-day h3 {
+  margin-top: 0;
+}
+
 .enter-list,
 .point-list {
   margin: var(--space-md) 0 0;
