@@ -1557,3 +1557,342 @@ table.data.schedule td:last-child {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ==== 1 Dec 2026: mobile header one row, menu does not cover the H1 ==== */
+
+/* Header: one row below 60rem. Wordmark left, Find a race and Menu right. */
+@media (max-width: 59.99rem) {
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 3.75rem;
+    padding-top: var(--space-xs);
+    padding-bottom: var(--space-xs);
+  }
+
+  .logo {
+    margin-right: auto;
+    min-height: 2.75rem;
+  }
+
+  .logo img {
+    height: 32px;
+    width: auto;
+  }
+
+  .bar > .btn-primary {
+    margin-left: 0;
+    min-height: 2.75rem;
+    padding: 0 var(--space-sm);
+    font-size: 1rem;
+  }
+
+  /* Menu button is pinned to the right of row 1; the bar keeps room for it. */
+  .bar {
+    position: relative;
+    padding-right: calc(4.5rem + var(--space-sm));
+  }
+
+  .mob-nav {
+    position: static;
+    order: 10;
+    flex: 0 0 0;
+    min-width: 0;
+  }
+
+  .mob-nav summary {
+    position: absolute;
+    top: var(--space-xs);
+    right: 0;
+    min-height: 2.75rem;
+    min-width: 4.5rem;
+    cursor: pointer;
+  }
+
+  .mob-nav[open] summary {
+    background: var(--color-on-night);
+    color: var(--color-night);
+  }
+
+  /* Open menu: a full-width panel in the page flow, under the header row.
+     It pushes the page down instead of covering the H1. */
+  .mob-nav[open] {
+    flex: 0 0 100%;
+  }
+
+  .mob-nav nav {
+    position: static;
+    min-width: 0;
+    margin: var(--space-xs) calc((var(--gutter) + 4.5rem + var(--space-sm)) * -1) calc(var(--space-xs) * -1) calc(var(--gutter) * -1);
+    padding: var(--space-xs) var(--gutter) var(--space-md);
+    background: var(--color-night-2);
+    border: 0;
+    border-top: 1px solid var(--color-line-on-night-strong);
+  }
+
+  .mob-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-md);
+  }
+
+  .mob-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-xs);
+    border-bottom: 1px solid var(--color-line-on-night);
+    font-size: var(--text-md);
+  }
+
+  .mob-nav .nav-gyms {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Very small phones: wordmark and Menu stay; Races is the first menu link. */
+@media (max-width: 21.99rem) {
+  .bar > .btn-primary {
+    display: none;
+  }
+}
+
+/* ==== 1 Dec 2026: table box and mobile tables ==== */
+
+/* Tables: a real box with grid lines on every data table. */
+table.data {
+  border: 1px solid var(--color-ink);
+  border-collapse: collapse;
+  background: var(--color-paper);
+}
+
+table.data th,
+table.data td {
+  border: 1px solid var(--color-rule);
+}
+
+table.data thead th {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+table.data tbody th {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+table.data tbody tr:nth-child(even) td {
+  background: var(--color-paper-2);
+}
+
+.band-night table.data {
+  color: var(--color-ink);
+}
+
+/* Time cells: the clock time starts the cell; a name after it may wrap. */
+table.data td.time {
+  white-space: normal;
+}
+
+/* Small screens: every column fits, no sideways scrolling. */
+@media (max-width: 40rem) {
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  table.data {
+    width: 100%;
+    font-size: var(--text-xs);
+  }
+
+  table.data th,
+  table.data td {
+    padding: 0.5rem 0.45rem;
+    overflow-wrap: anywhere;
+  }
+
+  table.data th,
+  table.data td.num {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  table.data td.num {
+    white-space: nowrap;
+  }
+
+  table.data.schedule {
+    width: 100%;
+    max-width: none;
+  }
+
+  table.data.schedule td:last-child {
+    white-space: nowrap;
+  }
+}
+
+/* ==== 1 Dec 2026: one content column, wider hero copy, even rhythm ==== */
+
+:root {
+  --content: 52rem;            /* the one column every content block uses */
+  --measure: var(--content);   /* .prose, .stack p, lists now share it */
+}
+
+/* 1. Hero copy: wider measure, still left-weighted on the photo. */
+.hero h1 {
+  max-width: 15ch;
+}
+
+.lead {
+  max-width: 44ch;
+}
+
+.page-hero h1 {
+  max-width: min(var(--content), 100%);
+}
+
+.page-hero .lead {
+  max-width: min(var(--content), 100%);
+}
+
+@media (min-width: 60rem) {
+  .hero-copy {
+    max-width: 48rem;
+  }
+}
+
+/* 2. One content column below the hero. Card grids (city, station, topic,
+      link) keep the full container; everything you read uses --content. */
+main .prose,
+main .stack > :not(.city-grid):not(.station-grid):not(.topic-grid):not(.link-grid),
+main .section-intro,
+main .section-note,
+main .hero-note,
+main .fact-grid,
+main .load-list,
+main .ages,
+main .sheet > *,
+main .table-wrap,
+main .faq,
+main .point-list,
+main .enter-list {
+  max-width: var(--content);
+}
+
+.stack > h2 {
+  max-width: var(--content);
+}
+
+/* A container that is also .prose keeps the container width (so it lines
+   up with the hero copy); its children use the one content column. */
+main .container.prose {
+  max-width: none;
+}
+
+main .container.prose > * {
+  max-width: var(--content);
+}
+
+main .table-wrap,
+main table.data {
+  width: 100%;
+}
+
+/* Schedule tables fill the column (or their half of it in a day grid). */
+table.data.schedule {
+  width: 100%;
+  max-width: none;
+}
+
+table.data.schedule td:last-child,
+table.data.schedule th:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.schedule-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-lg) var(--space-lg);
+  max-width: var(--content);
+}
+
+@media (min-width: 48rem) {
+  .schedule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 3. Rhythm: more space above a heading than below it, one step for
+      everything else. Same in .prose and .stack. */
+main :is(.prose, .stack) > * + * {
+  margin-top: var(--space-md);
+}
+
+main :is(.prose, .stack) > h2 {
+  margin-top: var(--space-2xl);
+}
+
+main :is(.prose, .stack) > h3 {
+  margin-top: var(--space-xl);
+}
+
+main :is(.prose, .stack) > :is(h2, h3) + * {
+  margin-top: var(--space-sm);
+}
+
+main :is(.prose, .stack) > :is(h2, h3) + :is(.table-wrap, .schedule-grid, .faq, .fact-grid) {
+  margin-top: var(--space-md);
+}
+
+main :is(.prose, .stack) > :is(.table-wrap, .schedule-grid) + * {
+  margin-top: var(--space-lg);
+}
+
+main :is(.prose, .stack) > :is(.table-wrap, .schedule-grid) + :is(h2, h3) {
+  margin-top: var(--space-2xl);
+}
+
+main :is(.prose, .stack) > :first-child {
+  margin-top: 0;
+}
+
+main :is(.prose, .stack) > .actions,
+main :is(.prose, .stack) > p > .btn:only-child {
+  margin-top: var(--space-lg);
+}
+
+main .table-wrap:first-child {
+  margin-top: 0;
+}
+
+.schedule-day > h3 + * {
+  margin-top: var(--space-sm);
+}
+
+.faq > h3 {
+  margin-top: var(--space-lg);
+}
+
+.faq > h3:first-child {
+  margin-top: 0;
+}
+
+.faq > h3 + p {
+  margin-top: var(--space-xs);
+}
+
+.section-intro {
+  margin-bottom: var(--space-lg);
+}
+
+/* A second card group in the same band gets heading space. */
+:is(.city-grid, .station-grid, .topic-grid, .link-grid) + .section-intro {
+  margin-top: var(--space-2xl);
+}
