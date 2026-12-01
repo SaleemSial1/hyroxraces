@@ -276,7 +276,7 @@ p + p {
 
 .logo img {
   display: block;
-  height: 30px;
+  height: 40px;
   width: auto;
 }
 
@@ -1366,7 +1366,7 @@ table.data td.time {
   }
 
   .logo img {
-    height: 26px;
+    height: 32px;
   }
 
   .bar > .btn-primary {
