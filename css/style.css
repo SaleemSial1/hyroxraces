@@ -1896,3 +1896,33 @@ main .table-wrap:first-child {
 :is(.city-grid, .station-grid, .topic-grid, .link-grid) + .section-intro {
   margin-top: var(--space-2xl);
 }
+
+/* 1 Dec 2026 follow-up: header stays one row from 352px to 384px, open and closed. Find a race stays. Logo may shrink. Desktop unchanged. */
+@media (max-width: 59.99rem) {
+  .logo {
+    min-width: 0;
+    flex: 1 1 0%;
+    max-width: max-content;
+  }
+
+  .logo img {
+    max-width: 100%;
+    height: 32px;
+    width: auto;
+  }
+
+  .bar > .btn-primary {
+    flex: 0 0 auto;
+  }
+
+  .mob-nav:not([open]) {
+    flex: 0 0 0;
+    width: 0;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .bar:not(:has(.mob-nav[open])) {
+    flex-wrap: nowrap;
+  }
+}
