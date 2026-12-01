@@ -18,4 +18,6 @@ The first screen is the course: a 1 km run, then a station, eight times, set on 
 
 ## Type
 
-Display is uppercase Saira Condensed. Body is Albert Sans. JetBrains Mono is only for measurements. The header is the one sticky element. The four font files in `/fonts/` are the Latin woff2 files previously loaded through Fontsource.
+Display is uppercase Saira Condensed. Body is Albert Sans. JetBrains Mono is only for measurements. The header is the one sticky element.
+
+The logo is not that display face. It is a drawn mark of eight station posts, the last one in volt and taller, beside the name hyroxraces set in Albert Sans. The file is `/logo/hyroxraces.svg`. The favicon is the same eight posts. The four font files in `/fonts/` are the Latin woff2 files previously loaded through Fontsource.
