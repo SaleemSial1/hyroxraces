@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"HYROX Results: Winning and Median Times by City","url":"https://hyroxraces.com/results/","description":"HYROX results from 14 US and UK races: fastest Pro and Open times, median Open finishes, and how rankings and penalties work."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When do HYROX results come out?","acceptedAnswer":{"@type":"Answer","text":"Straight after each event ends. Penalties can still be added or amended for up to 48 hours."}},{"@type":"Question","name":"What is a good HYROX time?","acceptedAnswer":{"@type":"Answer","text":"On the races above, a mid-pack Open finish was about 1 hour 23 minutes to 1 hour 37 minutes for men and about 1 hour 31 minutes to 1 hour 45 minutes for women."}},{"@type":"Question","name":"How fast are the Pro winners?","acceptedAnswer":{"@type":"Answer","text":"Across these races the fastest Pro Men times were between 53:59 and 57:31, and the fastest Pro Women times between 57:26 and 1:04:40."}},{"@type":"Question","name":"How is a doubles time taken?","acceptedAnswer":{"@type":"Answer","text":"When both partners have crossed the finish line. The later of the two chip reads is the result."}},{"@type":"Question","name":"Why did my time change after the race?","acceptedAnswer":{"@type":"Answer","text":"Penalties can be added or amended for up to 48 hours after the event, for example for a missed run lap."}}]}]}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -65,6 +66,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -240,5 +250,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>

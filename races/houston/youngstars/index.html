@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"HYROX Youngstars Houston: Age Groups, Times, Tickets","url":"https://hyroxraces.com/races/houston/youngstars/","description":"HYROX Youngstars Houston is on 3 to 4 April 2027 for ages 8 to 15. Age groups by day, start windows, check-in rules, what to bring and tickets for parents."},{"@type":"Event","name":"HYROX Youngstars Houston","startDate":"2027-04-03","endDate":"2027-04-04","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","url":"https://hyrox.com/event/hyrox-youngstars-houston/","description":"HYROX Youngstars Houston, 3 to 4 April 2027.","organizer":{"@type":"Organization","name":"HYROX","url":"https://hyrox.com/"},"eventStatus":"https://schema.org/EventScheduled"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What age can my child race HYROX Youngstars Houston?","acceptedAnswer":{"@type":"Answer","text":"Ages 8 to 15. The category is set by age on race day."}},{"@type":"Question","name":"Which day does my child race?","acceptedAnswer":{"@type":"Answer","text":"Ages 8 to 11 race on Saturday and ages 12 to 15 on Sunday."}},{"@type":"Question","name":"Is the start time the race start?","acceptedAnswer":{"@type":"Answer","text":"No. It is the check-in time for the 25-minute warm-up, which every child must do."}},{"@type":"Question","name":"Do parents need a ticket?","acceptedAnswer":{"@type":"Answer","text":"One legal guardian ticket comes with each entry. Others need a spectator ticket, which also covers Academy HYROX Houston."}},{"@type":"Question","name":"Can my child get a refund?","acceptedAnswer":{"@type":"Answer","text":"No. Youngstars tickets cannot be refunded. With Flex Lite you can change the name to another child of the same gender and age."}}]}]}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -65,6 +66,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -261,5 +271,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>

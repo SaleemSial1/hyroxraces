@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="Privacy | Hyrox Races">
     <meta name="twitter:description" content="hyroxraces.com is a static site with no accounts, no comments and no analytics cookies. What the host logs and where outbound links go.">
     <meta name="twitter:image" content="https://hyroxraces.com/images/hero-1600.webp">
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -48,6 +48,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -62,6 +63,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -120,5 +130,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>

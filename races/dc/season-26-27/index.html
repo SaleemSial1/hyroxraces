@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"HYROX DC September 2026: Winners and Next Date Status","url":"https://hyroxraces.com/races/dc/season-26-27/","description":"Amazfit HYROX Washington DC ran 3 to 7 September 2026 at Walter E. Washington Convention Center. Winners, entry counts and Season 26/27 details."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hyroxraces.com/"},{"@type":"ListItem","position":2,"name":"Races","item":"https://hyroxraces.com/races/"},{"@type":"ListItem","position":3,"name":"Washington, D.C.","item":"https://hyroxraces.com/races/dc/"},{"@type":"ListItem","position":4,"name":"HYROX DC September 2026: Winners and Next Date Status","item":"https://hyroxraces.com/races/dc/season-26-27/"}]},{"@type":"SportsEvent","name":"Amazfit HYROX Washington DC","startDate":"2026-09-03","endDate":"2026-09-07","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Amazfit HYROX Washington DC, 3 to 7 September 2026.","organizer":{"@type":"Organization","name":"HYROX"},"location":{"@type":"Place","name":"Walter E. Washington Convention Center","address":{"@type":"PostalAddress","streetAddress":"801 Allen Y. Lew Place NW","addressLocality":"Washington","addressRegion":"DC","postalCode":"20001","addressCountry":"US"}},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When was HYROX D.C. in Season 26/27?","acceptedAnswer":{"@type":"Answer","text":"Thursday 3 to Monday 7 September 2026, at Walter E. Washington Convention Center."}},{"@type":"Question","name":"Is there a next HYROX D.C. date?","acceptedAnswer":{"@type":"Answer","text":"None has been announced."}},{"@type":"Question","name":"Who won the Pro races?","acceptedAnswer":{"@type":"Answer","text":"Pro Men: Frederic Dube (CAN) in 53:59. Pro Women: Vivian Tafuto (USA) in 57:51."}},{"@type":"Question","name":"What was the fastest Open time?","acceptedAnswer":{"@type":"Answer","text":"Open Men: Zach Cygan (USA) in 56:40. Open Women: Rose Avera (USA) in 1:02:34."}},{"@type":"Question","name":"Which division had the most entries?","acceptedAnswer":{"@type":"Answer","text":"Women's Doubles, with 3,182 teams."}},{"@type":"Question","name":"How many race days were there?","acceptedAnswer":{"@type":"Answer","text":"5 race days, Thursday 3 to Monday 7 September 2026."}}]}]}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -65,6 +66,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -208,5 +218,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>

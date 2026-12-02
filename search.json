@@ -1,0 +1,368 @@
+[
+ {
+  "url": "/about/",
+  "title": "About hyroxraces.com",
+  "h1": "About hyroxraces.com",
+  "description": "Who publishes hyroxraces.com, what the site covers, where its race facts come from, and how corrections are handled. Read the full about page."
+ },
+ {
+  "url": "/contact/",
+  "title": "Contact",
+  "h1": "Contact",
+  "description": "How to reach hyroxraces.com about a correction, and where entry, refund and result questions go. Race entries are handled by HYROX, not by this site."
+ },
+ {
+  "url": "/credits/",
+  "title": "Photo credits",
+  "h1": "Photo credits",
+  "description": "Photographers and licenses for the pictures on hyroxraces.com. All photos are licensed stock images; none are from HYROX events."
+ },
+ {
+  "url": "/disclaimer/",
+  "title": "Disclaimer",
+  "h1": "Disclaimer",
+  "description": "hyroxraces.com is independent and not affiliated with HYROX. How dates, rules, weights and results on the site should be read."
+ },
+ {
+  "url": "/divisions/",
+  "title": "HYROX Divisions and Weights: Open, Pro, Doubles, Relay",
+  "h1": "HYROX Divisions and Weights: Open, Pro, Doubles, Relay",
+  "description": "Season 26/27 HYROX divisions with every station weight in kg and lb: Open and Pro singles, five doubles divisions, relay, adaptive and age groups."
+ },
+ {
+  "url": "/gear/",
+  "title": "What to Wear for HYROX: Allowed and Banned Gear",
+  "h1": "What to Wear for HYROX: Allowed and Banned Gear",
+  "description": "What you can wear and carry in a HYROX race: shoes, gloves, belts, sleeves and hydration packs, plus the items that are not allowed."
+ },
+ {
+  "url": "/gyms/chicago/",
+  "title": "HYROX Gyms in Chicago: Training Clubs and What to Look For",
+  "h1": "HYROX Gyms in Chicago: Training Clubs and What to Look For",
+  "description": "HYROX training gyms in Chicago from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."
+ },
+ {
+  "url": "/gyms/dallas/",
+  "title": "HYROX Gyms in Dallas: Training Clubs and What to Look For",
+  "h1": "HYROX Gyms in Dallas: Training Clubs and What to Look For",
+  "description": "HYROX training gyms in Dallas from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."
+ },
+ {
+  "url": "/gyms/denver/",
+  "title": "HYROX Gyms in Denver: Training Clubs and What to Look For",
+  "h1": "HYROX Gyms in Denver: Training Clubs and What to Look For",
+  "description": "HYROX training gyms in Denver from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."
+ },
+ {
+  "url": "/gyms/houston/",
+  "title": "HYROX Gyms in Houston: Training Clubs and What to Look For",
+  "h1": "HYROX Gyms in Houston: Training Clubs and What to Look For",
+  "description": "HYROX training gyms in Houston from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."
+ },
+ {
+  "url": "/gyms/",
+  "title": "HYROX Gyms Near Me: Training Clubs by City",
+  "h1": "HYROX Gyms Near Me: Training Clubs by City",
+  "description": "Find HYROX training gyms in New York, Chicago, Dallas, Denver, Houston, Miami and Las Vegas, plus the equipment a race-ready gym needs."
+ },
+ {
+  "url": "/gyms/las-vegas/",
+  "title": "HYROX Gyms in Las Vegas: Training Clubs and What to Look For",
+  "h1": "HYROX Gyms in Las Vegas: Training Clubs and What to Look For",
+  "description": "HYROX training gyms in Las Vegas from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."
+ },
+ {
+  "url": "/gyms/miami/",
+  "title": "HYROX Gyms in Miami: Training Clubs and What to Look For",
+  "h1": "HYROX Gyms in Miami: Training Clubs and What to Look For",
+  "description": "HYROX training gyms in Miami from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."
+ },
+ {
+  "url": "/gyms/new-york/",
+  "title": "HYROX Gyms in New York: Training Clubs and What to Look For",
+  "h1": "HYROX Gyms in New York: Training Clubs and What to Look For",
+  "description": "HYROX training gyms in New York from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."
+ },
+ {
+  "url": "/",
+  "title": "HYROX Races: City Weekends, Divisions and Race Day",
+  "h1": "HYROX Races: City Weekends, Divisions and Race Day",
+  "description": "HYROX races in US and UK cities for Season 26/27: dates, venues, start windows, tickets, results and race day notes, plus gyms, divisions and Youngstars."
+ },
+ {
+  "url": "/privacy/",
+  "title": "Privacy",
+  "h1": "Privacy",
+  "description": "hyroxraces.com is a static site with no accounts, no comments and no analytics cookies. What the host logs and where outbound links go."
+ },
+ {
+  "url": "/race-day/",
+  "title": "HYROX Race Day: Check-In, Start Waves and What to Bring",
+  "h1": "HYROX Race Day: Check-In, Start Waves and What to Bring",
+  "description": "What happens on HYROX race day: check-in, timing chip, wristbands, start waves, the warm-up area, allowed and banned items, and the penalties to avoid."
+ },
+ {
+  "url": "/races/anaheim/",
+  "title": "HYROX Anaheim 2026: Start Windows, Tickets and Venue",
+  "h1": "HYROX Anaheim 2026: Start Windows, Tickets and Venue",
+  "description": "Centr HYROX Anaheim runs 3 to 6 December 2026 at the Anaheim Convention Center. Daily schedule, lap rules, Youngstars and last year's results."
+ },
+ {
+  "url": "/races/anaheim/season-26-27/",
+  "title": "HYROX Anaheim 3 to 6 Dec 2026: Start Windows by Day",
+  "h1": "HYROX Anaheim 3 to 6 Dec 2026: Start Windows by Day",
+  "description": "Centr HYROX Anaheim, Thursday 3 to Sunday 6 December 2026, at Anaheim Convention Center. Start windows by day, check-in, tickets and the event hotel."
+ },
+ {
+  "url": "/races/anaheim/youngstars/",
+  "title": "HYROX Youngstars Anaheim: Age Groups, Times and Tickets",
+  "h1": "HYROX Youngstars Anaheim: Age Groups, Times and Tickets",
+  "description": "HYROX Youngstars Anaheim is on 5 to 6 December 2026 for ages 8 to 15. Age groups by day, start windows, check-in rules, what to bring and tickets for parents."
+ },
+ {
+  "url": "/races/atlanta/",
+  "title": "HYROX Atlanta 2027: Tickets, Which Day You Race and Venue",
+  "h1": "HYROX Atlanta 2027: Tickets, Which Day You Race and Venue",
+  "description": "Factor_ HYROX Atlanta runs 23 to 25 April 2027 at Georgia World Congress Center. Start windows, Pro and relay day, MARTA to the venue and 2026 results."
+ },
+ {
+  "url": "/races/atlanta/season-26-27/",
+  "title": "HYROX Atlanta 23 to 25 Apr 2027: Start Windows by Day",
+  "h1": "HYROX Atlanta 23 to 25 Apr 2027: Start Windows by Day",
+  "description": "Factor_ HYROX Atlanta, Friday 23 to Sunday 25 April 2027, at Georgia World Congress Center. Start windows by day, check-in, tickets and hotel."
+ },
+ {
+  "url": "/races/atlanta/youngstars/",
+  "title": "HYROX Youngstars Atlanta: Age Groups, Dates and Tickets",
+  "h1": "HYROX Youngstars Atlanta: Age Groups, Dates and Tickets",
+  "description": "HYROX Youngstars Atlanta is on 24 to 25 April 2027 for ages 8 to 15. Age groups by day, start windows, check-in rules, what to bring and tickets for parents."
+ },
+ {
+  "url": "/races/boston/",
+  "title": "HYROX Boston: 2026 Results and Next Race Date",
+  "h1": "HYROX Boston: The 2026 Race, Results and Next Date",
+  "description": "HYROX Boston ran 8 to 11 October 2026 at the BCEC. Winners, median times, the venue by T and the next Boston date status."
+ },
+ {
+  "url": "/races/boston/season-26-27/",
+  "title": "HYROX Boston October 2026: Winners and Next Date Status",
+  "h1": "HYROX Boston October 2026: Winners and Next Date Status",
+  "description": "HWPO HYROX Boston ran 8 to 11 October 2026 at Boston Convention and Exhibition Center. Winners, entry counts and details from the Season 26/27 race."
+ },
+ {
+  "url": "/races/cardiff/",
+  "title": "HYROX Cardiff 2027: Venue, Race Weekend and Ticket Status",
+  "h1": "HYROX Cardiff 2027: Venue, Race Weekend and Ticket Status",
+  "description": "HYROX Cardiff runs 20 to 29 May 2027 at Principality Stadium, closing the 2026/27 UK season. Ticket status, getting there and 2026 Cardiff results."
+ },
+ {
+  "url": "/races/cardiff/season-26-27/",
+  "title": "HYROX Cardiff 20 to 29 May 2027: Venue and Ticket Status",
+  "h1": "HYROX Cardiff 20 to 29 May 2027: Venue and Ticket Status",
+  "description": "HYROX Cardiff, 20 to 29 May 2027, at Principality Stadium. Event details, ticket status and check-in rules for the Season 26/27 race on one page."
+ },
+ {
+  "url": "/races/chicago/",
+  "title": "HYROX Chicago 2027: Tickets, Navy Pier and Which Day You Race",
+  "h1": "HYROX Chicago 2027: Tickets, Navy Pier and Which Day You Race",
+  "description": "Creapure HYROX Chicago runs 11 to 15 February 2027 at Navy Pier. Five days of start windows, Pro and relay days, getting there by CTA, and last Chicago results."
+ },
+ {
+  "url": "/races/chicago/season-26-27/",
+  "title": "HYROX Chicago 11 to 15 Feb 2027: Start Windows by Day",
+  "h1": "HYROX Chicago 11 to 15 Feb 2027: Start Windows by Day",
+  "description": "Creapure HYROX Chicago, Thursday 11 to Monday 15 February 2027, at Navy Pier. Start windows by day, check-in, tickets and the event hotel link on one page."
+ },
+ {
+  "url": "/races/dallas/",
+  "title": "HYROX Dallas 2026: Results, Venue, Next Date",
+  "h1": "HYROX Dallas: 2026 Results, Venue and Next Race Date",
+  "description": "HYROX Dallas ran 18 to 22 November 2026. Winners and median times from every division, venue access during construction, and the next date."
+ },
+ {
+  "url": "/races/dallas/season-26-27/",
+  "title": "HYROX Dallas November 2026: Winners and Next Date Status",
+  "h1": "HYROX Dallas November 2026: Winners and Next Date Status",
+  "description": "HYROX Dallas ran 18 to 22 November 2026 at Kay Bailey Hutchison Convention Center. Winners, entry counts and details from the Season 26/27 race."
+ },
+ {
+  "url": "/races/dc/",
+  "title": "HYROX DC: 2026 Race, Results and Next Date",
+  "h1": "HYROX D.C.: The 2026 Race, Results and What Comes Next",
+  "description": "HYROX Washington, D.C. ran 3 to 7 September 2026. Results, winners, median times, the venue and the next D.C. date status."
+ },
+ {
+  "url": "/races/dc/season-26-27/",
+  "title": "HYROX DC September 2026: Winners and Next Date Status",
+  "h1": "HYROX DC September 2026: Winners and Next Date Status",
+  "description": "Amazfit HYROX Washington DC ran 3 to 7 September 2026 at Walter E. Washington Convention Center. Winners, entry counts and Season 26/27 details."
+ },
+ {
+  "url": "/races/denver/",
+  "title": "HYROX Denver: Last Race Weekend and Next Date Status",
+  "h1": "HYROX Denver: Last Race Weekend and Next Date Status",
+  "description": "The first HYROX Denver ran 12 to 15 November 2026 at National Western Center. Day plan, entries, medians and winners. No next date announced yet."
+ },
+ {
+  "url": "/races/denver/season-26-27/",
+  "title": "HYROX Denver November 2026: Results and Next Date Status",
+  "h1": "HYROX Denver November 2026: Results and Next Date Status",
+  "description": "The Feed HYROX Denver ran 12 to 15 November 2026 at the National Western Center. Event details and entries, medians and fastest times by division."
+ },
+ {
+  "url": "/races/houston/",
+  "title": "HYROX Houston 2027: Tickets, NRG Center and Which Day You Race",
+  "h1": "HYROX Houston 2027: Tickets, NRG Center and Which Day You Race",
+  "description": "Academy HYROX Houston runs 1 to 4 April 2027 at NRG Center. Day-by-day start windows, Pro and relay day, METRORail to the venue, Youngstars and 2026 results."
+ },
+ {
+  "url": "/races/houston/season-26-27/",
+  "title": "HYROX Houston 1 to 4 Apr 2027: Start Windows by Day",
+  "h1": "HYROX Houston 1 to 4 Apr 2027: Start Windows by Day",
+  "description": "Academy HYROX Houston, Thursday 1 to Sunday 4 April 2027, at NRG Center. Start windows by day, check-in, tickets and the event hotel link on one page."
+ },
+ {
+  "url": "/races/houston/youngstars/",
+  "title": "HYROX Youngstars Houston: Age Groups, Times, Tickets",
+  "h1": "HYROX Youngstars Houston: Age Groups, Times, Tickets",
+  "description": "HYROX Youngstars Houston is on 3 to 4 April 2027 for ages 8 to 15. Age groups by day, start windows, check-in rules, what to bring and tickets for parents."
+ },
+ {
+  "url": "/races/",
+  "title": "HYROX Race Calendar: US and UK City Weekends",
+  "h1": "HYROX Race Calendar: US and UK City Weekends",
+  "description": "HYROX race weekends by city. Upcoming weekends in the United States and the United Kingdom, with the date and the hall for each city."
+ },
+ {
+  "url": "/races/london/excel/",
+  "title": "HYROX London ExCeL: Tickets, Daily Timetable and Venue",
+  "h1": "HYROX London ExCeL: Tickets, Daily Timetable and Venue",
+  "description": "Amazon HYROX London runs 2 to 6 December 2026 at ExCeL. Day-by-day start windows, Elite 15 times, check-in in Hall N4, travel and last year's results."
+ },
+ {
+  "url": "/races/london/",
+  "title": "HYROX London: ExCeL Tickets, Olympia Weekend and Venues",
+  "h1": "HYROX London: ExCeL Tickets, Olympia Weekend and Venues",
+  "description": "Every HYROX London race this season: Amazon HYROX London at ExCeL, 2 to 6 December 2026, Youngstars on 5 and 6 December, and Olympia from 23 April 2027."
+ },
+ {
+  "url": "/races/london/olympia/",
+  "title": "HYROX London Olympia 2027: Start Windows and Ticket Status",
+  "h1": "HYROX London Olympia 2027: Start Windows and Ticket Status",
+  "description": "Original Source HYROX London Olympia runs 23 April to 2 May 2027 at Olympia London. Provisional start windows by day, travel, and 2026 Olympia results."
+ },
+ {
+  "url": "/races/london/youngstars/",
+  "title": "HYROX Youngstars London: Age Groups, Times and Tickets",
+  "h1": "HYROX Youngstars London: Age Groups, Times and Tickets",
+  "description": "HYROX Youngstars London ExCeL is on 5 and 6 December 2026 for ages 8 to 15. Start windows by age group, check-in times, what to bring and ceremonies."
+ },
+ {
+  "url": "/races/miami/",
+  "title": "HYROX Miami Beach 2027: Tickets, Venue and Which Day You Race",
+  "h1": "HYROX Miami Beach 2027: Tickets, Venue and Which Day You Race",
+  "description": "Sweatpals HYROX Miami Beach runs 26 to 28 March 2027 at Miami Beach Convention Center. Start windows, Pro and relay day, parking and Youngstars."
+ },
+ {
+  "url": "/races/miami/season-26-27/",
+  "title": "HYROX Miami Beach 26 to 28 Mar 2027: Start Windows by Day",
+  "h1": "HYROX Miami Beach 26 to 28 Mar 2027: Start Windows by Day",
+  "description": "Sweatpals HYROX Miami Beach, Friday 26 to Sunday 28 March 2027, at Miami Beach Convention Center. Start windows by day, check-in and tickets."
+ },
+ {
+  "url": "/races/miami/youngstars/",
+  "title": "HYROX Youngstars Miami Beach: Age Groups, Times, Tickets",
+  "h1": "HYROX Youngstars Miami Beach: Age Groups, Times, Tickets",
+  "description": "HYROX Youngstars Miami Beach is on 27 to 28 March 2027 for ages 8 to 15. Age groups by day, start windows, check-in rules and tickets for parents."
+ },
+ {
+  "url": "/races/nashville/",
+  "title": "HYROX Nashville 2026: Daily Start Windows, Tickets and Venue",
+  "h1": "HYROX Nashville 2026: Daily Start Windows, Tickets and Venue",
+  "description": "HYROX Nashville runs 9 to 13 December 2026 at Music City Center. Day-by-day divisions, tickets, spectator rules and race-morning tips."
+ },
+ {
+  "url": "/races/nashville/season-26-27/",
+  "title": "HYROX Nashville 9 to 13 Dec 2026: Start Windows by Day",
+  "h1": "HYROX Nashville 9 to 13 Dec 2026: Start Windows by Day",
+  "description": "HYROX Nashville, Wednesday 9 to Sunday 13 December 2026, at Music City Center. Start windows by day, check-in, tickets and the event hotel link on one page."
+ },
+ {
+  "url": "/races/new-york/",
+  "title": "HYROX New York: 2026 Results and Next Date Status",
+  "h1": "HYROX New York: 2026 Results and Next Date Status",
+  "description": "HYROX New York ran ten days at Pier 76 in 2026. Day plan, entries, medians and winners from the biggest New York race yet. No next date announced."
+ },
+ {
+  "url": "/races/new-york/season-25-26/",
+  "title": "HYROX New York 2026: Results by Division at Pier 76",
+  "h1": "HYROX New York 2026: Results by Division at Pier 76",
+  "description": "NYU Langone Health HYROX New York ran 28 May to 7 June 2026 at Pier 76, ten race days. Event details, entries, medians and the fastest times by division."
+ },
+ {
+  "url": "/races/tampa/",
+  "title": "HYROX Tampa: 2026 Debut, Results, Next Date",
+  "h1": "HYROX Tampa: The First Tampa Race, Results and What&#x27;s Next",
+  "description": "HYROX Tampa debuted 22 to 25 October 2026 at the Tampa Convention Center. Winners, median times, race days and the next Tampa date status."
+ },
+ {
+  "url": "/results/",
+  "title": "HYROX Results: Winning and Median Times by City",
+  "h1": "HYROX Results: Winning and Median Times by City",
+  "description": "HYROX results from 14 US and UK races: fastest Pro and Open times, median Open finishes, and how rankings and penalties work."
+ },
+ {
+  "url": "/the-race/burpee-broad-jump/",
+  "title": "HYROX Burpee Broad Jump Rules: The Full Standard",
+  "h1": "HYROX Burpee Broad Jump Rules",
+  "description": "HYROX burpee broad jump rules for 80 m: chest to floor, the 30 cm hand rule, the 5 cm foot stagger limit, turns, the finish line and doubles handovers."
+ },
+ {
+  "url": "/the-race/doubles-rules/",
+  "title": "HYROX Doubles Rules: Running, Splitting and Handovers",
+  "h1": "HYROX Doubles Rules: How the Pair Race Works",
+  "description": "HYROX doubles rules: run every km together, split stations as you like, station-by-station handover rules, weights for all five doubles divisions and penalties."
+ },
+ {
+  "url": "/the-race/",
+  "title": "HYROX Stations in Order: All 8, With Weights and Rules",
+  "h1": "HYROX Stations in Order: The Full Course, Run by Run",
+  "description": "The 8 HYROX stations in race order, with distances, Season 26/27 weights in kg and lb, Roxzone rules and what counts as a valid finish."
+ },
+ {
+  "url": "/the-race/roxzone/",
+  "title": "HYROX Roxzone Explained: Arches, Water and Penalties",
+  "h1": "The HYROX Roxzone, Explained",
+  "description": "What the HYROX Roxzone is, how the IN and OUT arches work, the 2-minute wrong-arch penalty, water and nutrition rules, and mistakes you can still fix."
+ },
+ {
+  "url": "/the-race/sandbag-lunges/",
+  "title": "HYROX Lunge Rules: Sandbag Weights and Standards",
+  "h1": "HYROX Sandbag Lunge Rules",
+  "description": "HYROX sandbag lunge rules for 100 m: 10, 20 or 30 kg, knee to the floor, stand tall, no shuffles, the bag stays on your shoulders. Penalties and doubles rules."
+ },
+ {
+  "url": "/the-race/sled-pull/",
+  "title": "HYROX Sled Pull Weight by Division (kg and lb)",
+  "h1": "HYROX Sled Pull: Weight, Racers Box and Rope Rules",
+  "description": "HYROX sled pull weights including the sled: 78, 103 or 153 kg. How the Racers Box works, the rope rules, penalties and what changes in doubles."
+ },
+ {
+  "url": "/the-race/sled-push/",
+  "title": "HYROX Sled Push Weight by Division (kg and lb)",
+  "h1": "HYROX Sled Push: Weight, Distance and Rules",
+  "description": "HYROX sled push weights for every division, including the sled: 102, 152 or 202 kg. Plus the 4 x 12.5 m lane rules, penalties and doubles rules."
+ },
+ {
+  "url": "/the-race/wall-balls/",
+  "title": "HYROX Wall Ball Rules: Weight, Target Height, No-Reps",
+  "h1": "HYROX Wall Ball Rules: 100 Reps to the Finish",
+  "description": "HYROX wall ball rules: 100 reps, 4, 6 or 9 kg, 2.70 m or 3.00 m targets, squat depth, catch rules, shoes off, digital targets and doubles handovers."
+ },
+ {
+  "url": "/training/",
+  "title": "HYROX training notes",
+  "h1": "HYROX training notes",
+  "description": "How to train for HYROX: the demands of the race, station practice at race weight, running between stations, doubles practice and the last week."
+ }
+]

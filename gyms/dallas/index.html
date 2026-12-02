@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "HYROX Gyms in Dallas: Training Clubs and What to Look For", "url": "https://hyroxraces.com/gyms/dallas/", "description": "HYROX training gyms in Dallas from the HYROX gym finder, with addresses, the equipment a race-ready gym needs and how to judge a class."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where can I train for HYROX in Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "The gyms in the table above appear on the HYROX gym finder for Dallas. Visit or call before you join to ask about the sled lane, the SkiErg and the wall ball targets."}}, {"@type": "Question", "name": "What is a HYROX training club?", "acceptedAnswer": {"@type": "Answer", "text": "A HYROX training gym is a gym the HYROX gym finder lists for that city, where you can practise the race stations. Classes, prices and opening hours vary by gym."}}, {"@type": "Question", "name": "Is there a HYROX race in Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "The last one ran from 18 to 22 November 2026 at the Kay Bailey Hutchison Convention Center. No next Dallas date has been announced. Houston races from 1 to 4 April 2027."}}, {"@type": "Question", "name": "Do I need a HYROX gym to train for a race?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any gym with a SkiErg, a rower, a sled, kettlebells, sandbags and wall balls lets you practise every station. A training club adds HYROX classes and programming."}}, {"@type": "Question", "name": "Why is my gym not in the list?", "acceptedAnswer": {"@type": "Answer", "text": "The table shows gyms near central Dallas that appear on the HYROX gym finder. Gyms further out, and gyms that are not on the finder for this city, are not listed here."}}]}]}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -65,6 +66,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -199,5 +209,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>

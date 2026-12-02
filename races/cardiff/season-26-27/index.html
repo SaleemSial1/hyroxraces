@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"HYROX Cardiff 20 to 29 May 2027: Venue and Ticket Status","url":"https://hyroxraces.com/races/cardiff/season-26-27/","description":"HYROX Cardiff, 20 to 29 May 2027, at Principality Stadium. Event details, ticket status and check-in rules for the Season 26/27 race on one page."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hyroxraces.com/"},{"@type":"ListItem","position":2,"name":"Races","item":"https://hyroxraces.com/races/"},{"@type":"ListItem","position":3,"name":"Cardiff","item":"https://hyroxraces.com/races/cardiff/"},{"@type":"ListItem","position":4,"name":"HYROX Cardiff 20 to 29 May 2027: Venue and Ticket Status","item":"https://hyroxraces.com/races/cardiff/season-26-27/"}]},{"@type":"SportsEvent","name":"HYROX Cardiff","startDate":"2027-05-20","endDate":"2027-05-29","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","url":"https://hyrox.com/event/hyrox-cardiff-2/","description":"HYROX Cardiff, 20 to 29 May 2027.","organizer":{"@type":"Organization","name":"HYROX","url":"https://hyrox.com/"},"eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Principality Stadium","address":{"@type":"PostalAddress","streetAddress":"Westgate St","addressLocality":"Cardiff","postalCode":"CF10 1NS","addressCountry":"GB"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is HYROX Cardiff?","acceptedAnswer":{"@type":"Answer","text":"Thursday 20 to Saturday 29 May 2027, at Principality Stadium."}},{"@type":"Question","name":"Are tickets on sale?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The race schedule, lap counts, relay briefing and check-in times are not published yet either."}},{"@type":"Question","name":"When does check-in open on race day?","acceptedAnswer":{"@type":"Answer","text":"Registration for each division opens 90 minutes before its first start wave. To enter earlier, go through the Spectators Desk with your ticket and ID."}},{"@type":"Question","name":"What ID do I need?","acceptedAnswer":{"@type":"Answer","text":"Bring a physical ID. Digital copies and photographs are not accepted."}},{"@type":"Question","name":"Can I check in for a friend?","acceptedAnswer":{"@type":"Answer","text":"You can only check in yourself, and during race weekend only on the day you race."}},{"@type":"Question","name":"What do I need to start?","acceptedAnswer":{"@type":"Answer","text":"You cannot race without your athlete wristband, venue access wristband, ankle strap with timing chip and bib number."}}]}]}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -65,6 +66,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -187,5 +197,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>

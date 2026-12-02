@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"HYROX Nashville 2026: Daily Start Windows, Tickets and Venue","url":"https://hyroxraces.com/races/nashville/","description":"HYROX Nashville runs 9 to 13 December 2026 at Music City Center. Day-by-day divisions, tickets, spectator rules and race-morning tips."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hyroxraces.com/"},{"@type":"ListItem","position":2,"name":"Races","item":"https://hyroxraces.com/races/"},{"@type":"ListItem","position":3,"name":"Nashville","item":"https://hyroxraces.com/races/nashville/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a Pro race on Saturday?","acceptedAnswer":{"@type":"Answer","text":"Not for Pro singles. Pro Men and Pro Women race only on Friday 11 December. Saturday evening is for Pro Doubles."}},{"@type":"Question","name":"Can I change my start time or race day?","acceptedAnswer":{"@type":"Answer","text":"No. Start time changes are not permitted, and event or division changes are not offered this season."}},{"@type":"Question","name":"My friend is racing on Friday. Can I watch on Saturday with my own athlete ticket?","acceptedAnswer":{"@type":"Answer","text":"Only if you are racing on Saturday. An athlete ticket covers spectating on your own race day only; on any other day you need a spectator ticket."}},{"@type":"Question","name":"When will I get my exact start time?","acceptedAnswer":{"@type":"Answer","text":"About three days before the event."}},{"@type":"Question","name":"Is the race indoors?","acceptedAnswer":{"@type":"Answer","text":"Yes. It takes place inside Music City Center."}}]},{"@type":"Event","name":"HYROX Nashville","startDate":"2026-12-09","endDate":"2026-12-13","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","url":"https://hyrox.com/event/hyrox-nashville/","location":{"@type":"Place","name":"Music City Center","address":{"@type":"PostalAddress","streetAddress":"201 Rep. John Lewis Way S","addressLocality":"Nashville","addressRegion":"TN","postalCode":"37203","addressCountry":"US"}},"offers":{"@type":"Offer","url":"https://hyrox.com/event/hyrox-nashville/"}}]}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -65,6 +66,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -266,5 +276,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>

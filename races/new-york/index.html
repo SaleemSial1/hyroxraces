@@ -33,7 +33,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"HYROX New York: 2026 Results and Next Date Status","url":"https://hyroxraces.com/races/new-york/","description":"HYROX New York ran ten days at Pier 76 in 2026. Day plan, entries, medians and winners from the biggest New York race yet. No next date announced."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hyroxraces.com/"},{"@type":"ListItem","position":2,"name":"Races","item":"https://hyroxraces.com/races/"},{"@type":"ListItem","position":3,"name":"New York","item":"https://hyroxraces.com/races/new-york/"}]},{"@type":"SportsEvent","name":"NYU Langone Health HYROX New York","startDate":"2026-05-28","endDate":"2026-06-07","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Race days are 28 to 31 May and 4 to 7 June 2026. The start and end dates span that window.","organizer":{"@type":"Organization","name":"HYROX"},"location":{"@type":"Place","name":"Pier 76 at Hudson River Park","address":{"@type":"PostalAddress","streetAddress":"408 12th Ave West","addressLocality":"New York","postalCode":"10018","addressCountry":"US"}},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is the next HYROX New York?","acceptedAnswer":{"@type":"Answer","text":"No date has been announced. HYROX lists New York as \"Date coming soon\", with tickets not yet on sale."}},{"@type":"Question","name":"Where was HYROX New York in 2026?","acceptedAnswer":{"@type":"Answer","text":"Pier 76 at Hudson River Park, 408 12th Ave West, from 28 May to 7 June 2026."}},{"@type":"Question","name":"How many days did New York 2026 run?","acceptedAnswer":{"@type":"Answer","text":"Ten race days: 28 to 31 May, Monday 1 June, Wednesday 3 June and 4 to 7 June."}},{"@type":"Question","name":"What was the median Open time in New York?","acceptedAnswer":{"@type":"Answer","text":"1:32:38 for Open men and 1:43:34 for Open women."}},{"@type":"Question","name":"Who was fastest in the Pro races in New York?","acceptedAnswer":{"@type":"Answer","text":"Dylan Scott in Pro Men (55:44) and Rachael Wade in Pro Women (1:00:23)."}}]}]}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=04890257">
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,7 @@
           </ul>
         </nav>
         <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
         <details class="mob-nav">
           <summary>Menu</summary>
           <nav aria-label="Sections">
@@ -65,6 +66,15 @@
             </ul>
           </nav>
         </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
       </div>
     </header>
     <main id="content">
@@ -223,5 +233,6 @@
         <p>© 2026 Hyrox Races</p>
       </div>
     </footer>
+    <script src="/js/search.js" defer></script>
   </body>
 </html>
