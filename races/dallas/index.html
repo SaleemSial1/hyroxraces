@@ -126,6 +126,22 @@
               },
               {
                 "@type": "Question",
+                "name": "Who won the Pro Doubles in Dallas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stirling Peters and Chase Stevenson won Men's Pro Doubles in 51:57. Kris Azar and Bridget Brown won Women's Pro Doubles in 56:31."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Did any age-group record fall in Dallas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Jeff Fisher and Art Smith set an age-group record in Men's Pro Doubles 65-69 in 1:12:13."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "What was the median Open time in Dallas?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -229,25 +245,83 @@
           </div>
           <p>With an extra Wednesday, Dallas had two full days of Open and Doubles racing before the Friday Pro and relay program.</p>
           <h2>Results from the November 2026 race</h2>
-          <p>Singles show individual entries; Doubles and Relays show teams.</p>
+          <p>Singles show individual entries; Doubles and Relays show teams. The median is the middle finish time in that division, half the field faster and half slower.</p>
           <div class="table-wrap">
             <table class="data">
               <thead>
-                <tr><th>Division</th><th>Entries</th><th>Winner</th><th>Winning time</th></tr>
+                <tr><th>Division</th><th>Entries</th><th>Winner</th><th>Winning time</th><th>Median</th></tr>
               </thead>
               <tbody>
-                <tr><td>Open Men</td><td class="num">2,766</td><td>Manny Mood (USA)</td><td class="time">58:52</td></tr>
-                <tr><td>Open Women</td><td class="num">2,839</td><td>Annelise Rowe (USA)</td><td class="time">1:04:56</td></tr>
-                <tr><td>Pro Men</td><td class="num">560</td><td>Stephen Pelkofer (USA)</td><td class="time">54:41</td></tr>
-                <tr><td>Pro Women</td><td class="num">341</td><td>Madelyn Eybergen (CAN)</td><td class="time">57:39</td></tr>
-                <tr><td>Men&#x27;s Doubles</td><td class="num">2,428</td><td>Jackson Michie and Braxton Bonds</td><td class="time">51:49</td></tr>
-                <tr><td>Women&#x27;s Doubles</td><td class="num">3,506</td><td>Sophia Renteria and Viridiana Prieto</td><td class="time">1:01:59</td></tr>
-                <tr><td>Mixed Doubles</td><td class="num">3,035</td><td>Max Mancuso and Kendall Gregory</td><td class="time">54:29</td></tr>
-                <tr><td>Men&#x27;s Pro Doubles</td><td class="num">435</td><td>Stirling Peters and Chase Stevenson</td><td class="time">51:57</td></tr>
-                <tr><td>Women&#x27;s Pro Doubles</td><td class="num">292</td><td>Kris Azar and Bridget Brown</td><td class="time">56:31</td></tr>
-                <tr><td>Men&#x27;s Relay</td><td class="num">88</td><td>Cortland Finnegan, Andrew Knell, Jackson Michie and Braxton Bonds</td><td class="time">55:04</td></tr>
-                <tr><td>Women&#x27;s Relay</td><td class="num">101</td><td>Josefina Saldana, Catalina Uriarte, Sara Yingling and Misty Moyes</td><td class="time">1:03:48</td></tr>
-                <tr><td>Mixed Relay</td><td class="num">91</td><td>Kris Azar, Bridget Brown, Kaleb Yates and Austin Azar</td><td class="time">53:43</td></tr>
+                <tr><td>Open Men</td><td class="num">2,766</td><td>Manny Mood (USA)</td><td class="time">58:52</td><td class="time">1:35:18</td></tr>
+                <tr><td>Open Women</td><td class="num">2,839</td><td>Annelise Rowe (USA)</td><td class="time">1:04:56</td><td class="time">1:44:40</td></tr>
+                <tr><td>Pro Men</td><td class="num">560</td><td>Stephen Pelkofer (USA)</td><td class="time">54:41</td><td class="time">1:25:25</td></tr>
+                <tr><td>Pro Women</td><td class="num">341</td><td>Madelyn Eybergen (CAN)</td><td class="time">57:39</td><td class="time">1:34:47</td></tr>
+                <tr><td>Men&#x27;s Doubles</td><td class="num">2,428</td><td>Jackson Michie and Braxton Bonds</td><td class="time">51:49</td><td class="time">1:24:50</td></tr>
+                <tr><td>Women&#x27;s Doubles</td><td class="num">3,506</td><td>Sophia Renteria and Viridiana Prieto</td><td class="time">1:01:59</td><td class="time">1:37:12</td></tr>
+                <tr><td>Mixed Doubles</td><td class="num">3,035</td><td>Max Mancuso and Kendall Gregory</td><td class="time">54:29</td><td class="time">Not shown</td></tr>
+                <tr><td>Men&#x27;s Pro Doubles</td><td class="num">435</td><td>Stirling Peters and Chase Stevenson</td><td class="time">51:57</td><td class="time">1:16:09</td></tr>
+                <tr><td>Women&#x27;s Pro Doubles</td><td class="num">292</td><td>Kris Azar and Bridget Brown</td><td class="time">56:31</td><td class="time">1:22:36</td></tr>
+                <tr><td>Men&#x27;s Relay</td><td class="num">88</td><td>Cortland Finnegan, Andrew Knell, Jackson Michie and Braxton Bonds</td><td class="time">55:04</td><td class="time">1:18:35</td></tr>
+                <tr><td>Women&#x27;s Relay</td><td class="num">101</td><td>Josefina Saldana, Catalina Uriarte, Sara Yingling and Misty Moyes</td><td class="time">1:03:48</td><td class="time">1:35:02</td></tr>
+                <tr><td>Mixed Relay</td><td class="num">91</td><td>Kris Azar, Bridget Brown, Kaleb Yates and Austin Azar</td><td class="time">53:43</td><td class="time">Not shown</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2>Pro podiums</h2>
+          <p>The top five in each Pro singles division and the top three in each Pro Doubles division.</p>
+          <h3>Pro Men</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Place</th><th>Athlete</th><th>Time</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">1</td><td>Stephen Pelkofer (USA)</td><td class="time">54:41</td></tr>
+                <tr><td class="num">2</td><td>Jack Driscoll (USA)</td><td class="time">55:15</td></tr>
+                <tr><td class="num">3</td><td>Ryan Callahan (USA)</td><td class="time">55:46</td></tr>
+                <tr><td class="num">4</td><td>Julian Horvath (USA)</td><td class="time">56:44</td></tr>
+                <tr><td class="num">5</td><td>Colin Stiefer (USA)</td><td class="time">57:01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Pro Women</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Place</th><th>Athlete</th><th>Time</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">1</td><td>Madelyn Eybergen (CAN)</td><td class="time">57:39</td></tr>
+                <tr><td class="num">2</td><td>Kris Azar (USA)</td><td class="time">1:01:35</td></tr>
+                <tr><td class="num">3</td><td>Jaydan Velasquez (USA)</td><td class="time">1:03:19</td></tr>
+                <tr><td class="num">4</td><td>Sydney Royce (USA)</td><td class="time">1:04:03</td></tr>
+                <tr><td class="num">5</td><td>Carla Flores Pérez (USA)</td><td class="time">1:04:31</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Men&#x27;s Pro Doubles</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Place</th><th>Team</th><th>Time</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">1</td><td>Stirling Peters and Chase Stevenson</td><td class="time">51:57</td></tr>
+                <tr><td class="num">2</td><td>Alexander Ratkovich and Bret Gornik</td><td class="time">53:03</td></tr>
+                <tr><td class="num">3</td><td>Tyler Rorrer and Malik Key</td><td class="time">53:24</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Women&#x27;s Pro Doubles</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Place</th><th>Team</th><th>Time</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">1</td><td>Kris Azar and Bridget Brown</td><td class="time">56:31</td></tr>
+                <tr><td class="num">2</td><td>Nadine Fadelle and Briana Carbonell</td><td class="time">58:44</td></tr>
+                <tr><td class="num">3</td><td>Brittany Weiss and Julia Kleinhample</td><td class="time">59:06</td></tr>
               </tbody>
             </table>
           </div>
@@ -257,7 +331,10 @@
             <li>Open times. The median among all listed Open results was 1:35:18 for men and 1:44:40 for women, a little slower than D.C. and Boston earlier in the season.</li>
             <li>Fastest winning time: Jackson Michie and Braxton Bonds won Men&#x27;s Doubles in 51:49. The same two raced in the winning Men&#x27;s Relay team on Friday.</li>
             <li>Kris Azar won Women&#x27;s Pro Doubles with Bridget Brown (56:31), was second in Pro Women, and raced on the winning Mixed Relay team.</li>
-            <li>Pro wins: Stephen Pelkofer (54:41) and Madelyn Eybergen of Canada (57:39).</li>
+            <li>Eybergen by almost four minutes. Madelyn Eybergen won Pro Women in 57:39, 3:56 clear of Kris Azar (1:01:35).</li>
+            <li>Pelkofer does it again. Stephen Pelkofer won Pro Men in 54:41, 34 seconds ahead of Jack Driscoll, for his second Pro win of the month after Hamburg.</li>
+            <li>Age-group record. Jeff Fisher and Art Smith set an age-group record in Men&#x27;s Pro Doubles 65-69 in 1:12:13.</li>
+            <li>One second in the relays. The Women&#x27;s Relay was decided by a single second: the winning team finished in 1:03:48, one second ahead of the second team.</li>
             <li>Adaptive had 10 men&#x27;s and 22 women&#x27;s entries.</li>
           </ul>
           <h2>Getting to the Kay Bailey Hutchison Convention Center</h2>
@@ -298,6 +375,10 @@
             <p>Women&#x27;s Doubles, with 3,506 teams in the results.</p>
             <h3>Who won the Pro races?</h3>
             <p>Stephen Pelkofer (Pro Men, 54:41) and Madelyn Eybergen (Pro Women, 57:39).</p>
+            <h3>Who won the Pro Doubles in Dallas?</h3>
+            <p>Stirling Peters and Chase Stevenson won Men&#x27;s Pro Doubles in 51:57. Kris Azar and Bridget Brown won Women&#x27;s Pro Doubles in 56:31.</p>
+            <h3>Did any age-group record fall in Dallas?</h3>
+            <p>Yes. Jeff Fisher and Art Smith set an age-group record in Men&#x27;s Pro Doubles 65-69 in 1:12:13.</p>
             <h3>What was the median Open time in Dallas?</h3>
             <p>1:35:18 for Open men and 1:44:40 for Open women.</p>
           </div>
