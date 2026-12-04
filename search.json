@@ -408,6 +408,12 @@
     "description": "Predict your HYROX finish time from your run pace and station times, or plan the splits for a target time. Free, in your browser, nothing uploaded."
   },
   {
+    "url": "/tickets/",
+    "title": "HYROX Tickets: Sold Out Races and Comebacks",
+    "h1": "HYROX Tickets: Sold Out Races and Comebacks",
+    "description": "HYROX tickets for the races coming up: which races are sold out, how cancelled spots come back, and how to get one. Status checked 4 December 2026."
+  },
+  {
     "url": "/training/",
     "title": "HYROX training notes",
     "h1": "HYROX training notes",
