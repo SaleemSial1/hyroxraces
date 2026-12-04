@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54PFQQVG">
+    </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HYROX Time Calculator: Predict Your Finish | Hyrox Races</title>
+    <meta name="description" content="Predict your HYROX finish time from your run pace and station times, or plan the splits for a target time. Free, in your browser, nothing uploaded.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://hyroxraces.com/time-calculator/">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#10141f">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="hyroxraces.com">
+    <meta property="og:title" content="HYROX Time Calculator: Predict Your Finish | Hyrox Races">
+    <meta property="og:description" content="Predict your HYROX finish time from your run pace and station times, or plan the splits for a target time. Free, in your browser, nothing uploaded.">
+    <meta property="og:url" content="https://hyroxraces.com/time-calculator/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://hyroxraces.com/images/hero-1600.webp">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="HYROX Time Calculator: Predict Your Finish | Hyrox Races">
+    <meta name="twitter:description" content="Predict your HYROX finish time from your run pace and station times, or plan the splits for a target time. Free, in your browser, nothing uploaded.">
+    <meta name="twitter:image" content="https://hyroxraces.com/images/hero-1600.webp">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "name": "HYROX Time Calculator: Predict Your Finish",
+            "url": "https://hyroxraces.com/time-calculator/",
+            "description": "Predict your HYROX finish time from your run pace and station times, or plan the splits for a target time. Free, in your browser, nothing uploaded."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://hyroxraces.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Time Calculator",
+                "item": "https://hyroxraces.com/time-calculator/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I predict my HYROX finish time?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter your average 1 km run pace, your time for each of the 8 stations, and your roxzone total. The calculator adds 8 runs, 8 stations and the roxzone to give your predicted finish."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I work out the pace for a target time?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the Plan your splits tab. Pick your division and type a target finish time. The calculator subtracts that division's typical station times and the roxzone, then divides the rest by 8 for the average run pace you need."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the roxzone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The transition area between the runs and the stations. Your roxzone time is the time you spend moving between them, and it counts toward your finish. A typical total is about 7 minutes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate is the calculator?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The maths is exact, but the answer is only as good as your inputs. Real race times run a little slower than gym practice because of fatigue, station queues and pacing. Use the number as a benchmark, not a promise."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a good HYROX finish time?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On the races on this site, a mid-pack Open finish sits between about 1 hour 23 minutes and 1 hour 37 minutes for men, and between about 1 hour 31 minutes and 1 hour 45 minutes for women."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my data sent anywhere?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The calculator runs entirely in your browser. Nothing you type is uploaded, stored or sent anywhere."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      .calc-tabs {
+        display: flex;
+        gap: var(--space-sm);
+        margin: var(--space-md) 0 var(--space-lg);
+      }
+      .calc-tab {
+        flex: 1;
+        min-height: 2.75rem;
+        padding: var(--space-sm) var(--space-md);
+        border: 2px solid var(--color-rule-2);
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-display);
+        font-weight: var(--display-weight);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 1.05rem;
+      }
+      .calc-tab.is-active {
+        border-color: var(--color-accent);
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+      }
+      .calc-field {
+        margin-bottom: var(--space-md);
+      }
+      .calc-field label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: var(--space-xs);
+      }
+      .calc-field .hint {
+        display: block;
+        font-weight: 400;
+        color: var(--color-muted);
+        font-size: var(--text-sm);
+        margin-top: var(--space-2xs);
+      }
+      .calc-field input[type="text"],
+      .calc-field select {
+        min-height: 2.75rem;
+        padding: 0 var(--space-sm);
+        border: 2px solid var(--color-rule-2);
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font: inherit;
+        font-variant-numeric: tabular-nums;
+      }
+      .calc-field input[type="text"] {
+        width: 7.5rem;
+      }
+      .calc-field select {
+        max-width: 100%;
+      }
+      .calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+      .calc-error {
+        border: 2px solid #a33;
+        background: #fdf3f3;
+        color: #7a1f1f;
+        padding: var(--space-sm) var(--space-md);
+        margin: var(--space-md) 0;
+      }
+      .calc-result {
+        border-top: 3px solid var(--color-accent);
+        padding-top: var(--space-md);
+        margin-top: var(--space-lg);
+      }
+      .calc-big {
+        font-family: var(--font-display);
+        font-size: var(--text-2xl);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        margin: 0 0 var(--space-sm);
+      }
+      .calc-big span {
+        display: block;
+        font-size: var(--text-display-s);
+        line-height: 1.05;
+      }
+      .calc-note {
+        color: var(--color-muted);
+        font-size: var(--text-sm);
+      }
+      @media (max-width: 34rem) {
+        .calc-grid {
+          grid-template-columns: 1fr;
+        }
+        .calc-tabs {
+          flex-direction: column;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/css/style.css?v=b3ef7ea0">
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="logo" href="/"><img src="/logo/hyroxraces.png" alt="hyroxraces" width="176" height="40"></a>
+        <nav class="desk-nav" aria-label="Primary">
+          <ul>
+            <li><a href="/races/"> Races </a></li>
+            <li><a href="/the-race/"> The race </a></li>
+            <li><a href="/divisions/"> Divisions </a></li>
+            <li><a href="/results/"> Results </a></li>
+            <li><a href="/race-day/"> Race day </a></li>
+            <li class="nav-gyms"><a href="/gyms/">Gyms</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-primary" href="/races/">Find a race</a>
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
+        <details class="mob-nav">
+          <summary>Menu</summary>
+          <nav aria-label="Sections">
+            <ul>
+              <li><a href="/races/">Races</a></li>
+              <li><a href="/the-race/">The race</a></li>
+              <li><a href="/divisions/">Divisions</a></li>
+              <li><a href="/results/">Results</a></li>
+              <li><a href="/race-day/">Race day</a></li>
+              <li class="nav-gyms"><a href="/gyms/">Gyms</a></li>
+              <li><a href="/credits/">Credits</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="container">
+          <form class="site-search-form" role="search" action="/404.html">
+            <input id="site-search-input" type="search" name="q" placeholder="Search races, stations, gyms..." autocomplete="off" aria-label="Search hyroxraces.com">
+            <button type="submit">Search</button>
+          </form>
+          <ul class="search-results" aria-live="polite"></ul>
+        </div>
+      </div>
+    </header>
+    <main id="content">
+      <article class="container sheet narrow">
+        <div class="prose">
+          <h1>HYROX Time Calculator: Predict Your Finish Time</h1>
+          <p class="lead">Enter your run pace and your station times to predict your finish, or set a target time and get the pace and every split you need.</p>
+          <p>The calculator runs entirely in your browser. Nothing you type is uploaded, stored or sent anywhere. Your finish is the sum of 8 runs of 1 km, the 8 stations, and the time you spend in the roxzone between them.</p>
+          <div class="calc" id="calculator">
+            <div class="calc-tabs" role="tablist" aria-label="Calculator modes">
+              <button id="tab-predict" class="calc-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-predict">Predict your finish</button>
+              <button id="tab-plan" class="calc-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-plan">Plan your splits</button>
+            </div>
+            <div id="panel-predict" role="tabpanel" aria-labelledby="tab-predict">
+              <div class="calc-field">
+                <label for="predict-division">Division</label>
+                <select id="predict-division">
+                  <option value="open-men">Open Men</option>
+                  <option value="open-women">Open Women</option>
+                  <option value="pro-men">Pro Men</option>
+                  <option value="pro-women">Pro Women</option>
+                </select>
+                <span class="hint">Changing the division fills in typical station times below. Edit any time to match your own training.</span>
+              </div>
+              <div class="calc-field">
+                <label for="predict-pace">Average 1 km run pace</label>
+                <input id="predict-pace" type="text" inputmode="numeric" placeholder="5:30" autocomplete="off">
+                <span class="hint">Minutes and seconds per km, for example 5:30. Use the pace you can hold across all 8 runs, not your fresh 1 km time.</span>
+              </div>
+              <div class="calc-grid">
+                <div class="calc-field">
+                  <label for="predict-station-0">1. SkiErg, 1,000 m</label>
+                  <input id="predict-station-0" type="text" inputmode="numeric" placeholder="4:30" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label for="predict-station-1">2. Sled Push, 50 m</label>
+                  <input id="predict-station-1" type="text" inputmode="numeric" placeholder="3:00" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label for="predict-station-2">3. Sled Pull, 50 m</label>
+                  <input id="predict-station-2" type="text" inputmode="numeric" placeholder="3:30" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label for="predict-station-3">4. Burpee Broad Jumps, 80 m</label>
+                  <input id="predict-station-3" type="text" inputmode="numeric" placeholder="4:30" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label for="predict-station-4">5. Rowing, 1,000 m</label>
+                  <input id="predict-station-4" type="text" inputmode="numeric" placeholder="4:00" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label for="predict-station-5">6. Farmers Carry, 200 m</label>
+                  <input id="predict-station-5" type="text" inputmode="numeric" placeholder="2:30" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label for="predict-station-6">7. Sandbag Lunges, 100 m</label>
+                  <input id="predict-station-6" type="text" inputmode="numeric" placeholder="5:00" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label for="predict-station-7">8. Wall Balls, 100 reps</label>
+                  <input id="predict-station-7" type="text" inputmode="numeric" placeholder="6:20" autocomplete="off">
+                </div>
+              </div>
+              <div class="calc-field">
+                <label for="predict-roxzone">Roxzone total</label>
+                <input id="predict-roxzone" type="text" inputmode="numeric" placeholder="7:00" autocomplete="off">
+                <span class="hint">Your total time moving between the runs and the stations. About 7 minutes is typical.</span>
+              </div>
+              <p class="calc-error" id="predict-error" role="alert" hidden></p>
+              <div class="calc-result" id="predict-result" hidden>
+                <p class="calc-big">Predicted finish time <span id="predict-finish">-</span></p>
+                <div class="table-wrap">
+                  <table class="data">
+                    <tbody>
+                      <tr><td>Running, 8 x 1 km at <span id="predict-run-pace">-</span></td><td class="time" id="predict-run">-</td></tr>
+                      <tr><td>Stations, all 8</td><td class="time" id="predict-station-total">-</td></tr>
+                      <tr><td>Roxzone</td><td class="time" id="predict-roxzone-total">-</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead>
+                      <tr><th>Segment</th><th>Split</th><th>Clock</th></tr>
+                    </thead>
+                    <tbody id="predict-rows"></tbody>
+                  </table>
+                </div>
+                <p class="calc-note">Run splits include your roxzone time, shared across the 8 runs, so the clock matches your finish time. The station order is the race order.</p>
+              </div>
+            </div>
+            <div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+              <div class="calc-field">
+                <label for="plan-division">Division</label>
+                <select id="plan-division">
+                  <option value="open-men">Open Men</option>
+                  <option value="open-women">Open Women</option>
+                  <option value="pro-men">Pro Men</option>
+                  <option value="pro-women">Pro Women</option>
+                </select>
+                <span class="hint">Station targets come from this division's typical station times.</span>
+              </div>
+              <div class="calc-field">
+                <label for="plan-target">Target finish time</label>
+                <input id="plan-target" type="text" inputmode="numeric" placeholder="1:30:00" autocomplete="off">
+                <span class="hint">Hours, minutes and seconds, for example 1:30:00. Targets run from 45:00 to 3:00:00.</span>
+              </div>
+              <div class="calc-field">
+                <label for="plan-roxzone">Roxzone total</label>
+                <input id="plan-roxzone" type="text" inputmode="numeric" placeholder="7:00" autocomplete="off">
+                <span class="hint">Your total time moving between the runs and the stations. About 7 minutes is typical.</span>
+              </div>
+              <p class="calc-error" id="plan-error" role="alert" hidden></p>
+              <div class="calc-result" id="plan-result" hidden>
+                <p class="calc-big">Average run pace you need <span id="plan-pace">-</span></p>
+                <div class="table-wrap">
+                  <table class="data">
+                    <tbody>
+                      <tr><td>Running, 8 x 1 km</td><td class="time" id="plan-run">-</td></tr>
+                      <tr><td>Stations, all 8</td><td class="time" id="plan-station-total">-</td></tr>
+                      <tr><td>Roxzone</td><td class="time" id="plan-roxzone-total">-</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead>
+                      <tr><th>Segment</th><th>Target</th><th>Clock</th></tr>
+                    </thead>
+                    <tbody id="plan-rows"></tbody>
+                  </table>
+                </div>
+                <p class="calc-note">Runs slow as the race goes on: run 1 is about 7 percent faster than your average pace and run 8 about 7 percent slower. Run targets include your roxzone time, shared across the 8 runs, so the clock matches your target.</p>
+              </div>
+            </div>
+          </div>
+          <h2>How the calculator works</h2>
+          <p>A HYROX race is 8 rounds of a 1 km run followed by a station. The stations run in a fixed order: 1,000 m SkiErg, 50 m sled push, 50 m sled pull, 80 m burpee broad jumps, 1,000 m rowing, 200 m farmers carry, 100 m sandbag lunges, and 100 wall balls. Your finish time is the sum of the 8 runs, the 8 stations, and the roxzone time between them.</p>
+          <p>Predict mode adds your numbers up. Plan mode works backwards: it takes your target finish, subtracts your division's typical station times and your roxzone, and divides what is left by 8 for the average run pace you need. The split table then spreads the runs so the first is fastest and the last is slowest, which is how real races unfold.</p>
+          <p>Loads for each division are on the <a href="/divisions/">divisions page</a>. The race format, including the station order and the roxzone, is on <a href="/the-race/">how the race works</a>.</p>
+          <h2>Typical station times</h2>
+          <p>Use these as a starting point if you have not timed a station yet. They are typical times at major HYROX events, and the calculator's division presets use them. Time yourself on each station under fresh conditions, then add a little for fatigue, because the stations get harder as the race goes on.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Station</th><th>Pro Men</th><th>Pro Women</th><th>Open Men</th><th>Open Women</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>SkiErg, 1,000 m</td><td class="time">3:40</td><td class="time">4:30</td><td class="time">4:30</td><td class="time">5:20</td></tr>
+                <tr><td>Sled Push, 50 m</td><td class="time">2:10</td><td class="time">2:50</td><td class="time">3:00</td><td class="time">4:00</td></tr>
+                <tr><td>Sled Pull, 50 m</td><td class="time">2:30</td><td class="time">3:15</td><td class="time">3:30</td><td class="time">4:30</td></tr>
+                <tr><td>Burpee Broad Jumps, 80 m</td><td class="time">3:30</td><td class="time">4:20</td><td class="time">4:30</td><td class="time">5:30</td></tr>
+                <tr><td>Rowing, 1,000 m</td><td class="time">3:15</td><td class="time">3:55</td><td class="time">4:00</td><td class="time">4:40</td></tr>
+                <tr><td>Farmers Carry, 200 m</td><td class="time">1:50</td><td class="time">2:30</td><td class="time">2:30</td><td class="time">3:15</td></tr>
+                <tr><td>Sandbag Lunges, 100 m</td><td class="time">4:00</td><td class="time">4:55</td><td class="time">5:00</td><td class="time">6:00</td></tr>
+                <tr><td>Wall Balls, 100 reps</td><td class="time">4:50</td><td class="time">6:00</td><td class="time">6:20</td><td class="time">7:50</td></tr>
+                <tr><td>Total, all 8 stations</td><td class="time">25:45</td><td class="time">32:15</td><td class="time">33:20</td><td class="time">41:05</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2>What is a good HYROX time</h2>
+          <p>On the races on this site, a mid-pack Open finish sits between about 1 hour 23 minutes and 1 hour 37 minutes for men, and between about 1 hour 31 minutes and 1 hour 45 minutes for women. The median is the middle finish time: half the field was faster, half slower. The full table by race is on the <a href="/results/">results page</a>.</p>
+          <p>As a yardstick, sub-90 minutes is a strong first Open goal, sub-75 is advanced, and sub-60 is elite. Pro winners on the races we cover finish between 53:59 and 57:31 for men and between 57:26 and 1:04:40 for women. Pick a target near your own training, not near the winners, and let the calculator show you what pace that target needs.</p>
+          <h2>How accurate is it</h2>
+          <p>The maths is exact. There are no hidden transitions: your finish is your runs plus your stations plus your roxzone. The uncertainty is in your inputs, not in the sum.</p>
+          <p>Real race times run a little slower than gym practice. Fatigue builds across the 8 stations, so the later runs and stations take longer than the early ones. Station queues and pacing mistakes add time too. If you timed your stations fresh in the gym, add 5 to 10 percent to the total before you trust the number. Use the prediction as a benchmark and a training target, not a promise.</p>
+          <p>To train toward your number, the <a href="/training/">training notes</a> cover running between stations, station practice at race weight, and a weekly structure. Check your start time and the check-in steps on <a href="/race-day/">race day</a> before you travel.</p>
+          <h2>Questions</h2>
+          <div class="faq">
+            <h3>How do I predict my HYROX finish time?</h3>
+            <p>Enter your average 1 km run pace, your time for each of the 8 stations, and your roxzone total. The calculator adds 8 runs, 8 stations and the roxzone to give your predicted finish.</p>
+            <h3>How do I work out the pace for a target time?</h3>
+            <p>Use the Plan your splits tab. Pick your division and type a target finish time. The calculator subtracts that division's typical station times and the roxzone, then divides the rest by 8 for the average run pace you need.</p>
+            <h3>What is the roxzone?</h3>
+            <p>The transition area between the runs and the stations. Your roxzone time is the time you spend moving between them, and it counts toward your finish. A typical total is about 7 minutes.</p>
+            <h3>How accurate is the calculator?</h3>
+            <p>The maths is exact, but the answer is only as good as your inputs. Real race times run a little slower than gym practice because of fatigue, station queues and pacing. Use the number as a benchmark, not a promise.</p>
+            <h3>What is a good HYROX finish time?</h3>
+            <p>On the races on this site, a mid-pack Open finish sits between about 1 hour 23 minutes and 1 hour 37 minutes for men, and between about 1 hour 31 minutes and 1 hour 45 minutes for women.</p>
+            <h3>Is my data sent anywhere?</h3>
+            <p>No. The calculator runs entirely in your browser. Nothing you type is uploaded, stored or sent anywhere.</p>
+          </div>
+          <p>Find your next race on the <a href="/races/">race calendar</a>, and see how the times compare on the <a href="/results/">results page</a>.</p>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/"><img src="/logo/hyroxraces.png" alt="hyroxraces" width="176" height="40"></a>
+          <p>hyroxraces.com is an independent guide and is not affiliated with, endorsed by, or sponsored by HYROX or Upsolut Sports.</p>
+        </div>
+        <nav aria-label="Races">
+          <p class="footer-label">Races</p>
+          <ul>
+            <li><a href="/races/">Races</a></li>
+            <li><a href="/the-race/">The race</a></li>
+            <li><a href="/divisions/">Divisions</a></li>
+            <li><a href="/results/">Results</a></li>
+            <li><a href="/race-day/">Race day</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Gyms">
+          <p class="footer-label">Gyms</p>
+          <ul>
+            <li><a href="/gyms/">Gym finder</a></li>
+            <li><a href="/gyms/new-york/">New York</a></li>
+            <li><a href="/gyms/chicago/">Chicago</a></li>
+            <li><a href="/gyms/dallas/">Dallas</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="About this site">
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/credits/">Photo credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container footer-end">
+        <p>© 2026 Hyrox Races</p>
+      </div>
+    </footer>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator.js" defer></script>
+  </body>
+</html>
